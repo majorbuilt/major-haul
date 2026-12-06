@@ -432,23 +432,23 @@ body.driving footer { padding-bottom: 96px; }
 .driver figcaption { color: var(--muted); font-size: .92rem; margin-top: 10px; }
 .driver .kick { color: var(--accent); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .85rem; margin-bottom: 10px; }
 .driver .lede { max-width: 52ch; }
-.pledge { list-style: none; margin: 26px 0 30px; display: grid; gap: 14px; max-width: 52ch; }
+.pledge { list-style: none; margin: 24px 0 28px; display: grid; gap: 12px; max-width: 52ch; }
 .pledge li { padding-left: 18px; border-left: 4px solid var(--orange); color: var(--muted); line-height: 1.45; }
-.pledge b { display: block; color: var(--ink); font-size: 1.05rem; }
+.pledge b { color: var(--ink); font-size: 1.05rem; font-weight: 600; }
 @media (max-width: 760px) {
   .driver { padding: 56px 0; }
   .driver .wrap { grid-template-columns: minmax(0, 1fr); }
   .driver .btn { width: 100%; }
 }
 
-/* Opening: the truck crosses the hero once and pulls the dusty film off the page */
-.hero { position: relative; overflow: hidden; }
-.hero-copy { position: relative; z-index: 2; }
-.film { position: absolute; inset: 0; z-index: 1; pointer-events: none; will-change: clip-path;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .8 0 0 0 0 .86 0 0 0 0 .92 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),
-    linear-gradient(100deg, #223446, #17283a 60%, #1c2f42); }
-.opener { z-index: 3; pointer-events: none; }
+/* Opening: the hero photo comes strapped down, then the ratchets let go */
+.lash { position: absolute; z-index: 3; overflow: hidden; pointer-events: none; }
+.strap { position: absolute; left: -60%; right: -60%; display: flex; filter: drop-shadow(0 3px 4px rgba(0,0,0,.5)); will-change: transform; }
+.strap i { flex: 1 1 0; min-width: 0; background-repeat: repeat-x; background-size: auto 100%; }
+.strap .l { background-image: url("strap-l.webp"); background-position: right top; }
+.strap .r { background-image: url("strap-r.webp"); background-position: left top; }
+.strap .k { flex: none; height: 100%; width: auto; display: block; max-width: none; }
+.strap::after { content: ""; position: absolute; left: 0; right: 0; top: 20.6%; height: 62.2%; background: linear-gradient(90deg, rgba(0,0,0,.5), transparent 12%, transparent 88%, rgba(0,0,0,.5)); }
 </style>
 </head>
 <body>
@@ -611,18 +611,18 @@ body.driving footer { padding-bottom: 96px; }
   <div class="wrap">
     <figure>
       <img src="driver.jpg" width="900" height="1200" loading="lazy" alt="Me standing on a heap of palm branches in the back of my white pickup, work gloves on">
-      <figcaption>A day's palm clearing, loaded and ready to haul.</figcaption>
+      <figcaption>Palm debris, loaded.</figcaption>
     </figure>
     <div class="meet">
-      <p class="kick">Meet the driver</p>
-      <h2>One truck. One driver. Me.</h2>
-      <p class="lede">When you message, I am the one who answers. When I pull up, I am the one who loads it, straps it down and drives it away. No crew to send and no middleman.</p>
+      <p class="kick">The driver</p>
+      <h2>One truck. One driver.</h2>
+      <p class="lede">Junk removal, delivery and car towing in Nassau. You deal with me directly, from the quote to the haul.</p>
       <ul class="pledge">
-        <li><b>I answer every message myself.</b> Usually the same day.</li>
-        <li><b>I load, tie down and haul.</b> Junk, deliveries and car towing.</li>
-        <li><b>You know the price first.</b> Confirmed before any work begins.</li>
+        <li><b>Free quote</b></li>
+        <li><b>Price confirmed before any work begins</b></li>
+        <li><b>I load, tie down and haul it myself</b></li>
       </ul>
-      <a class="btn btn-lamp" data-wa="Hi Major Moves Trucking! I'd like to book you for a job." href="https://wa.me/12424377111" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> <span>Message me on WhatsApp</span></a>
+      <a class="btn btn-lamp" data-wa="Hi Major Moves Trucking! I'd like to book you for a job." href="https://wa.me/12424377111" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> <span>WhatsApp me</span></a>
     </div>
   </div>
 </section>
@@ -905,53 +905,57 @@ body.driving footer { padding-bottom: 96px; }
     // across once while you scroll through that stretch, so one is always gone before the next arrives.
     var byName = {};
     legs.forEach(function (l, i) { byName[l.n] = i; });
-    // Opening: the debris truck crosses the hero once. The dusty film it pulls off is what reveals the page.
+    // Opening: the hero photo arrives ratchet-strapped. The straps click, then whip off and the load settles.
     (function () {
-      var hero = document.querySelector('.hero');
-      if (!hero || window.scrollY > 40 || location.hash) return;
-      try { if (sessionStorage.getItem('swept')) return; sessionStorage.setItem('swept', '1'); } catch (e) {}
-      var l = legs[byName.branches];
-      var film = document.createElement('div'); film.className = 'film'; film.setAttribute('aria-hidden', 'true');
-      var truck = document.createElement('div'); truck.className = 'rig opener'; truck.setAttribute('aria-hidden', 'true');
-      var img = new Image(); img.className = 'body'; img.alt = ''; img.width = l.w; img.height = l.h;
-      truck.appendChild(img);
-      var wheels = l.rims.map(function (r) {
-        var im = new Image(); im.className = 'rim'; im.alt = ''; im.src = r[0];
-        im.style.cssText = 'left:' + r[1] + '%;top:' + r[2] + '%;width:' + r[3] + '%';
-        truck.appendChild(im); return im;
-      });
-      var done = false, raf = 0;
+      var photo = document.querySelector('.hero-photo'), pic = photo && photo.querySelector('img');
+      var again = /[?&]intro\b/.test(location.search);
+      if (!pic || (!again && (window.scrollY > 40 || location.hash))) return;
+      try { if (!again && sessionStorage.getItem('swept')) return; sessionStorage.setItem('swept', '1'); } catch (e) {}
+      var K = /[?&]slow\b/.test(location.search) ? 6 : 1;
+      var buckle = new Image(), done = false, lash = null;
       var finish = function () {
-        if (done) return; done = true; cancelAnimationFrame(raf);
-        film.remove(); truck.remove();
+        if (done) return; done = true;
+        if (lash) lash.remove();
         window.removeEventListener('scroll', finish); window.removeEventListener('pointerdown', finish); window.removeEventListener('keydown', finish);
       };
-      img.onerror = finish;
-      img.onload = function () {
+      buckle.onerror = finish;
+      buckle.onload = function () {
         if (done) return;
-        hero.insertBefore(film, hero.firstChild); hero.appendChild(truck);
-        var W = hero.clientWidth, w = truck.offsetWidth, h = truck.offsetHeight, H = hero.clientHeight;
-        // On a phone the hero is tall, so the truck drives along the bottom of the photo where it is seen at once.
-        var ph = document.querySelector('.hero-photo').getBoundingClientRect(), hb = hero.getBoundingClientRect();
-        var lane = W <= 860 ? ph.bottom - hb.top : H;
-        truck.style.bottom = 'auto'; truck.style.top = Math.round(lane - h + 3) + 'px';
-        var D = W <= 860 ? 1500 : 1900, t0 = performance.now();
-        var step = function (now) {
-          var p = Math.min(1, (now - t0) / D);
-          var e = .5 * p + .5 * p * p * (3 - 2 * p);
-          var x = W - e * (W + w);
-          var edge = x + w * .97;
-          truck.style.transform = 'translate3d(' + Math.round(x) + 'px,' + (Math.sin(x / 26) * .6).toFixed(2) + 'px,0)';
-          wheels.forEach(function (r) { r.style.transform = 'rotate(' + (x / (r.offsetWidth * .5)).toFixed(3) + 'rad)'; });
-          film.style.clipPath = 'polygon(0 0,' + Math.max(0, edge + 22).toFixed(0) + 'px 0,' + Math.max(0, edge).toFixed(0) + 'px 100%,0 100%)';
-          if (p < 1) raf = requestAnimationFrame(step); else finish();
+        var W = pic.offsetWidth, H = pic.offsetHeight;
+        if (!W || !H) return finish();
+        lash = document.createElement('div'); lash.className = 'lash'; lash.setAttribute('aria-hidden', 'true');
+        lash.style.cssText = 'left:' + pic.offsetLeft + 'px;top:' + pic.offsetTop + 'px;width:' + W + 'px;height:' + H + 'px;border-radius:' + getComputedStyle(pic).borderRadius;
+        var T = Math.max(34, Math.min(62, H * .17)), SH = T * 423 / 264, dist = W * 2 + 40;
+        var straps = [[.27, 1, 0], [.73, -1, 240]].map(function (c) {
+          var el = document.createElement('div'); el.className = 'strap';
+          el.style.cssText = 'height:' + SH + 'px;top:' + (H * c[0] - SH * .517) + 'px';
+          el.innerHTML = '<i class="l"></i><img class="k" src="strap-buckle.webp" alt=""><i class="r"></i>';
+          lash.appendChild(el); return { el: el, dir: c[1], delay: c[2] };
+        });
+        photo.appendChild(lash);
+        // Three ratchet clicks, one hard kick as it lets go, then it is pulled off the load.
+        var click = function (dir) {
+          var d = function (x) { return 'translateX(' + (x * dir) + 'px)'; };
+          return [
+            { transform: d(0), offset: 0 }, { transform: d(-4), offset: .06 }, { transform: d(0), offset: .12 },
+            { transform: d(-4), offset: .20 }, { transform: d(0), offset: .26 }, { transform: d(-4), offset: .34 },
+            { transform: d(0), offset: .40 }, { transform: d(-10), offset: .46, easing: 'cubic-bezier(.6,0,.9,.5)' },
+            { transform: d(dist), offset: 1 }
+          ];
         };
-        film.style.clipPath = 'polygon(0 0,' + (W + 22) + 'px 0,' + W + 'px 100%,0 100%)';
-        raf = requestAnimationFrame(step);
+        straps.forEach(function (st) {
+          st.el.animate(click(st.dir), { duration: 1300 * K, delay: st.delay * K, easing: 'linear', fill: 'both' });
+        });
+        // The load was held down; once the straps let go it springs back up.
+        pic.animate([
+          { transform: 'scale(.972)', offset: 0 }, { transform: 'scale(.972)', offset: .45 },
+          { transform: 'scale(1.016)', offset: .68, easing: 'ease-out' }, { transform: 'scale(1)', offset: .85, easing: 'ease-in-out' }, { transform: 'scale(1)' }
+        ], { duration: 1700 * K, easing: 'ease-in', fill: 'none' });
         window.addEventListener('scroll', finish, { passive: true }); window.addEventListener('pointerdown', finish); window.addEventListener('keydown', finish);
+        setTimeout(finish, 1700 * K);
       };
-      img.src = l.src;
-      setTimeout(finish, 4500);
+      buckle.src = 'strap-buckle.webp';
+      setTimeout(finish, 6000 * K);
     })();
     var zonesFor = function () {
       var vh = window.innerHeight, sy = window.scrollY, segs = [];
