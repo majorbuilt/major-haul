@@ -453,7 +453,7 @@ body.driving footer { padding-bottom: 96px; }
 /* Loading bay: the truck parks at the bottom while an order is built and each item lands on it */
 .bay { position: absolute; left: 0; right: 0; bottom: 0; height: 100%; pointer-events: none; --u: .4912px; }
 .bay[hidden] { display: none; }
-@media (max-width: 760px) { .bay { --u: .307px; } }
+@media (max-width: 760px) { .bay { --u: .29px; } }
 .bt { position: absolute; left: 0; bottom: 3px; width: calc(992 * var(--u)); height: calc(228 * var(--u)); will-change: transform; }
 .bt .pkp, .bt .trl { position: absolute; top: 0; height: 100%; }
 .bt .pkp { left: 0; width: calc(478 * var(--u)); }
@@ -467,6 +467,9 @@ body.driving footer { padding-bottom: 96px; }
 .bt .it.snap { transition: none; }
 .bt .tb { transform-origin: 0 calc(164 * var(--u)); }
 .bt .tie { position: absolute; width: calc(5 * var(--u)); background: #f2b705; border-radius: 1px; box-shadow: inset 0 0 0 calc(.7 * var(--u)) rgba(0,0,0,.2); transform-origin: 50% 100%; }
+.bay .trip { position: absolute; left: 8px; top: -28px; padding: 4px 10px; border-radius: 99px; background: var(--navy); color: #fff; font-size: .74rem; font-weight: 700; letter-spacing: .01em; }
+.bay .trip[hidden] { display: none; }
+.bay.inslot .trip, .baySlot .bay .trip { top: 8px; }
 .baySlot { display: none; }
 @media (min-width: 861px) {
   .baySlot { display: block; position: relative; overflow: hidden; margin: 14px 0 8px; border-radius: 8px; background: linear-gradient(#f3f8fb, #dfeaf2); }
@@ -1026,17 +1029,18 @@ body.driving footer { padding-bottom: 96px; }
       var SPRITE = {
         'Sofa or chairs': ['sofa'], 'Bed or mattress': ['mattress'], 'Dresser or table': ['dresser'], 'Fridge': ['fridge'], 'Stove or oven': ['stove'],
         'Washer or dryer': ['washer'], 'Moving help': ['dolly'], 'Yard waste and branches': ['palms'], 'Trash bags and clutter': ['bags'],
-        'Construction debris': ['debris'], 'Car to tow': ['car'], 'Pallets or cargo': ['pallet'], 'Building materials': ['lumber', 'blocks'],
+        'Construction debris': ['debris'], 'Car to tow': ['car'], 'Pallets or cargo': ['pallet'], 'Building materials': ['lumber'],
         'Furniture delivery': ['wrapped'], 'Food cart or equipment': ['foodcart']
       };
       // How much of the bed each thing takes up (the bed holds 3). Long loads and vehicles only ride the trailer.
-      var PTS = { sofa: 2, armchair: 1, mattress: 2, dresser: 1.5, table: 1.5, fridge: 2, stove: 1.5, washer: 2, boxes: 1, dolly: 1, wrapped: 1.5, pallet: 2, palms: 2, bags: 1.5, debris: 2 };
-      var DECK_ONLY = { car: 1, foodcart: 1, lumber: 1, blocks: 1 };
+      var PTS = { sofa: 2, armchair: 1, mattress: 2, dresser: 1.5, table: 1.5, fridge: 2, stove: 1.5, washer: 2, boxes: 1, dolly: 1, wrapped: 1.5, pallet: 2, palms: 2, bags: 1.5, debris: 2, lumber: 2 };
+      var VEH = { car: 1, foodcart: 1 }, PREF_DECK = { pallet: 1 }, FRAME = 1150;   // a vehicle rides the trailer on its own
       var BED = { x: 288, w: 182, y: 128 }, DECK = { x: 84, w: 420, y: 164 };   // in truck pixels (the truck is 992 wide, 228 tall)
       var bay = document.createElement('div'); bay.className = 'bay'; bay.hidden = true;
       bay.innerHTML = '<div class="bt"><div class="trl"><div class="tb"><img class="tbody" src="bay-trailer.webp" alt=""><div class="deck"></div></div></div>' +
         '<div class="pkp"><div class="tilt"><div class="bed"></div><img class="pkbody" src="bay-pickup.webp" alt=""></div></div></div>';
       road.appendChild(bay);
+      var tripTag = document.createElement('div'); tripTag.className = 'trip'; tripTag.hidden = true; bay.appendChild(tripTag);
       var bt = bay.querySelector('.bt'), trl = bay.querySelector('.trl'), tb = bay.querySelector('.tb'), tilt = bay.querySelector('.tilt');
       var bed = bay.querySelector('.bed'), deck = bay.querySelector('.deck'), pkp = bay.querySelector('.pkp');
       var wheel = function (host, f, x, y, d) {
@@ -1048,14 +1052,14 @@ body.driving footer { padding-bottom: 96px; }
       var desk = window.matchMedia('(min-width: 861px)'), inslot = false, busyUntil = 0;
       var cw = function () { return (inslot ? slot : road).clientWidth; };
       // Real sizes in metres (78 truck pixels to the metre). Used for every picture that has final art, so what fits is decided by size.
-      var SIZE = { sofa: .82, armchair: .82, mattress: 1.9, dresser: .85, table: .76, fridge: 1.8, stove: .95, washer: .95, boxes: 1, dolly: 1.3, wrapped: .85, pallet: .95, lumber: .85, blocks: .6, palms: .8, bags: .85, debris: .65, car: 1.45, foodcart: 2 };
+      var SIZE = { sofa: .82, armchair: .82, mattress: 1.9, dresser: .85, table: .76, fridge: 1.8, stove: .95, washer: .95, boxes: 1, dolly: 1.3, wrapped: .85, pallet: .95, lumber: .75, blocks: .6, palms: .8, bags: .85, debris: .65, car: 1.45, foodcart: 2 };
       var REAL = SIZE;
       var ROLL = { car: 1, foodcart: 1 };
       var pkRims = [wheel(pkp, 'bay-rim-0.webp', 42.1, 155.8, 62), wheel(pkp, 'bay-rim-1.webp', 333.9, 156.7, 62)];
       var trRims = [wheel(trl, 'bay-rim-2.webp', 250.5, 159.7, 59), wheel(trl, 'bay-rim-3.webp', 320.3, 159.8, 58)];
       var u = 1, btx = 0, trx = 0, shown = false, attached = false, token = 0, entries = [], prev = [], wantTrailer = false, inView = false;
       var unit = function () {
-        if (inslot) { u = Math.max(.25, (slot.clientWidth - 16) / 992); bay.style.setProperty('--u', u + 'px'); slot.style.height = Math.round(228 * u + 10) + 'px'; }
+        if (inslot) { u = Math.max(.22, (slot.clientWidth - 16) / FRAME); bay.style.setProperty('--u', u + 'px'); slot.style.height = Math.round(228 * u + 10) + 'px'; }
         else { bay.style.removeProperty('--u'); u = pkp.offsetHeight / 228 || .49; }
       };
       var ease = { out: function (p) { return 1 - Math.pow(1 - p, 3); }, inn: function (p) { return p * p; } };
@@ -1073,7 +1077,7 @@ body.driving footer { padding-bottom: 96px; }
         };
         requestAnimationFrame(f);
       };
-      var park = function () { return Math.max(0, Math.round((cw() - 992 * u) / 2)); };
+      var park = function () { return Math.max(0, Math.round((cw() - FRAME * u) / 2)); };
       var away = function () { return cw() + 40; };
       // The truck sags on its springs when weight lands, then settles back.
       var squat = function (where, amp) {
@@ -1103,47 +1107,86 @@ body.driving footer { padding-bottom: 96px; }
           squat('deck', 1.1);
         }, t0 + T);
       };
-      // A pallet is not dropped from the sky: a forklift brings it in, sets it down and backs away.
+      // A pallet is not dropped from the sky. A forklift brings it to the back: onto the bed up a ramp past the lowered
+      // tailgate, or to the end of the trailer deck. The forks lift it, push it in, and the forklift backs out.
       var forkIn = function (en) {
-        var lag = Math.max(0, busyUntil - performance.now()), t0 = (en.wait || 0) + lag, W = 216, H = 164, GROUND = 218;
-        var host = en.zone === 'deck' ? 478 : 0, dest = host + parseFloat(en.el.style.left) / u;
-        var fk = document.createElement('div'); fk.className = 'fk';
-        fk.style.cssText = 'position:absolute;z-index:6;left:0;width:calc(' + W + ' * var(--u));height:calc(' + H + ' * var(--u));top:calc(' + (GROUND - H) + ' * var(--u))';
-        var body = new Image(); body.src = 'item-forklift.webp'; body.alt = ''; body.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;max-width:none';
-        var load = new Image(); load.src = 'item-pallet.webp'; load.alt = ''; load.style.cssText = 'position:absolute;max-width:none;left:0;top:calc(' + (74.7 - en.h) + ' * var(--u));width:calc(' + en.w + ' * var(--u));height:calc(' + en.h + ' * var(--u))';
-        fk.appendChild(body); fk.appendChild(load);
+        var lag = Math.max(0, busyUntil - performance.now()), t0 = (en.wait || 0) + lag;
+        var inBed = en.zone !== 'deck', S = 164 / 496;
+        var FH = 164, GROUND = 218, FX = 95, RX = 192.4, WB = RX - FX, LOW = 83, LDECK = 35;
+        var TOPX = 480, RISE = 70, RUN = 229, BASE = TOPX + RUN, RLEN = Math.sqrt(RUN * RUN + RISE * RISE), RANG = Math.atan2(RISE, RUN);
+        var dest = (inBed ? 0 : 478) + parseFloat(en.el.style.left) / u, carry = inBed ? 0 : LDECK;
+        var from = (cw() - btx) / u + 12, raiseAt = inBed ? BASE + 70 : dest + 110;
+        var css = function (o) { return Object.keys(o).map(function (k) { return k + ':' + o[k]; }).join(';'); };
+        var U = function (n) { return 'calc(' + n + ' * var(--u))'; };
+        var el = function (tag, st, src) { var e = document.createElement(tag); e.style.cssText = css(st); if (src) { e.src = src; e.alt = ''; } return e; };
+        var fk = el('div', { position: 'absolute', left: 0, top: U(GROUND - FH), width: U(216), height: U(FH), 'z-index': 6, 'transform-origin': U(RX) + ' ' + U(FH) });
+        var lf = el('div', { position: 'absolute', left: 0, top: 0, width: U(74.7), height: '100%' });
+        lf.appendChild(el('img', { position: 'absolute', left: 0, top: 0, width: '100%', height: '100%', 'max-width': 'none' }, 'fk-fork.webp'));
+        var load = el('img', { position: 'absolute', left: U(1), top: U(74.7 - en.h), width: U(en.w), height: U(en.h), 'max-width': 'none' }, 'item-pallet.webp'); lf.appendChild(load);
+        fk.appendChild(el('img', { position: 'absolute', left: U(73.4), top: 0, width: U(142.8), height: '100%', 'max-width': 'none' }, 'fk-body.webp')); fk.appendChild(lf);
         var wheels = [[75.1, 122.3, 39.7, 'fk-rim-0.webp'], [176.9, 129.9, 31.1, 'fk-rim-1.webp']].map(function (w) {
-          var r = new Image(); r.src = w[3]; r.alt = ''; r.style.cssText = 'position:absolute;max-width:none;left:calc(' + w[0] + ' * var(--u));top:calc(' + w[1] + ' * var(--u));width:calc(' + w[2] + ' * var(--u))'; fk.appendChild(r); return r;
+          var r = el('img', { position: 'absolute', left: U(w[0]), top: U(w[1]), width: U(w[2]), 'max-width': 'none' }, w[3]); fk.appendChild(r); return r;
         });
+        var extras = [];
+        if (inBed) {
+          var gate = el('i', { position: 'absolute', left: U(441), top: U(146), width: U(40), height: U(4.5), background: '#eef1f3', 'border-radius': '1px', 'box-shadow': 'inset 0 -1px 0 rgba(0,0,0,.25)', opacity: 0, transition: 'opacity .25s' });
+          var ramp = el('i', { position: 'absolute', left: U(TOPX), top: U(148), width: U(RLEN), height: U(5), 'transform-origin': '0 0', transform: 'rotate(' + RANG + 'rad)', background: 'linear-gradient(#eef1f3 0,#cfd5da 40%,#6f7a83 100%)', 'border-radius': '1px', 'box-shadow': '0 1px 0 rgba(0,0,0,.35)', opacity: 0, transition: 'opacity .25s' });
+          var pb = tilt.querySelector('.pkbody'); tilt.insertBefore(gate, pb); tilt.insertBefore(ramp, pb); tilt.insertBefore(fk, pb); extras = [gate, ramp];
+        } else bt.appendChild(fk);
         en.el.style.opacity = '0';
-        var x = 0, from = cw() / u + 20, set = function (v) {
-          x = v; fk.style.transform = 'translate3d(' + (v * u).toFixed(1) + 'px,0,0)';
-          wheels.forEach(function (r) { r.style.transform = 'rotate(' + ((v * u) / (r.offsetWidth * .5)).toFixed(3) + 'rad)'; });
+        var X = from, L = LOW, sagged = false;
+        var h = function (x) { return x >= BASE ? 0 : x <= TOPX ? RISE : (BASE - x) / RUN * RISE; };
+        var pose = function () {
+          var hf = inBed ? h(X + FX) : 0, hr = inBed ? h(X + RX) : 0, th = Math.atan2(hf - hr, WB);
+          fk.style.transform = 'translate3d(' + (X * u).toFixed(1) + 'px,' + (-hr * u).toFixed(1) + 'px,0) rotate(' + th.toFixed(4) + 'rad)';
+          lf.style.transform = 'translateY(' + (L * u).toFixed(1) + 'px)';
+          wheels.forEach(function (r) { r.style.transform = 'rotate(' + ((X * u) / (r.offsetWidth * .5)).toFixed(3) + 'rad)'; });
+          if (inBed && !sagged && X + RX < TOPX) { sagged = true; squat('bed', 1.6); }
         };
-        set(from); bt.appendChild(fk);
-        var go = function (a, b, dur, fn, done) {
-          var s0 = 0; var f = function (now) { if (!s0) s0 = now; var p = Math.min(1, (now - s0) / dur); set(a + (b - a) * fn(p)); if (p < 1) requestAnimationFrame(f); else if (done) done(); }; requestAnimationFrame(f);
-        };
-        setTimeout(function () {
-          if (en.gone) { fk.remove(); return; }
-          go(from, dest, 1000, ease.out, function () {
-            setTimeout(function () {
+        pose();
+        var io = function (p) { return p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; };
+        var steps = [
+          { d: 800, f: function (p) { X = from + (raiseAt - from) * ease.out(p); } },
+          { d: 350, f: function (p) { L = LOW + (carry - LOW) * io(p); } },
+          { d: 1000, f: function (p) { X = raiseAt + (dest - raiseAt) * io(p); } },
+          { d: 320, f: function () {}, on: function () {
               load.style.visibility = 'hidden'; en.el.style.opacity = '';
-              en.el.animate([{ transform: 'translateY(' + (-6 * u) + 'px)' }, { transform: 'translateY(0)' }], { duration: 160, easing: 'ease-in' });
-              squat(en.zone, 1.1);
-              setTimeout(function () { go(dest, from, 800, ease.inn, function () { fk.remove(); }); }, 320);
-            }, 140);
-          });
-        }, t0);
+              en.el.animate([{ transform: 'translateY(' + (-3 * u) + 'px)' }, { transform: 'translateY(0)' }], { duration: 150, easing: 'ease-in' });
+              squat(en.zone, 1); } },
+          { d: 800, f: function (p) { X = dest + (raiseAt - dest) * ease.inn(p); } },
+          { d: 300, f: function (p) { L = carry + (LOW - carry) * io(p); } },
+          { d: 500, f: function (p) { X = raiseAt + (from - raiseAt) * ease.inn(p); } }
+        ];
+        var done = function () { fk.remove(); extras.forEach(function (e) { e.remove(); }); en.el.style.opacity = ''; };
+        var run = function (i) {
+          if (en.gone || i >= steps.length) { done(); return; }
+          var st = steps[i], s0 = 0; if (st.on) st.on();
+          if (i === 3) extras.forEach(function (e) { e.style.opacity = 1; });
+          var f = function (now) {
+            if (en.gone) { done(); return; }
+            if (!s0) s0 = now; var p = Math.min(1, (now - s0) / st.d); st.f(p); pose();
+            if (p < 1) requestAnimationFrame(f); else run(i + 1);
+          };
+          requestAnimationFrame(f);
+        };
+        setTimeout(function () { extras.forEach(function (e) { e.style.opacity = 1; }); run(0); }, t0);
       };
       var layout = function () {
         unit();
-        var bedUsed = 0, bedPts = 0, over = false, rows = { bed: [], deck: [] };
+        var bedUsed = 0, bedPts = 0, over = false, rows = { bed: [], deck: [] }, later = [];
+        var veh = entries.filter(function (en) { return en.w && !en.gone && VEH[en.key]; })[0];
         entries.forEach(function (en) {
           if (!en.w || en.gone) return;
-          var fits = !DECK_ONLY[en.key] && bedUsed + en.w <= BED.w && bedPts + (PTS[en.key] || 1) <= 3;
-          if (fits) { rows.bed.push(en); bedUsed += en.w + 4; bedPts += PTS[en.key] || 1; } else { rows.deck.push(en); over = true; }
+          if (VEH[en.key]) { if (en === veh) { rows.deck.push(en); over = true; } else later.push(en); return; }
+          var pts = PTS[en.key] || 1;
+          var fits = bedUsed + en.w <= BED.w && bedPts + pts <= 3 && !(attached && !veh && PREF_DECK[en.key]);
+          if (fits) { rows.bed.push(en); bedUsed += en.w + 4; bedPts += pts; }
+          else if (veh) later.push(en);          // the trailer is taken by the vehicle, so the rest waits for a second trip
+          else { rows.deck.push(en); over = true; }
         });
+        later.forEach(function (en) { if (en.el.parentNode) en.el.remove(); en.zone = null; en.el.classList.add('snap'); });
+        tripTag.hidden = !later.length;
+        if (later.length) tripTag.textContent = '+' + later.length + (later.length > 1 ? ' things' : ' thing') + ' for a second trip';
         var want = wantTrailer || over;
         if (want !== attached) {
           attached = want;
@@ -1155,10 +1198,11 @@ body.driving footer { padding-bottom: 96px; }
         ['bed', 'deck'].forEach(function (z) {
           var area = z === 'bed' ? BED : DECK, host = z === 'bed' ? bed : deck, list = rows[z];
           if (!list.length) return;
+          if (z === 'deck') list.sort(function (p, q) { return (p.key === 'pallet') - (q.key === 'pallet'); });
           var last = list[list.length - 1];
           var total = list.reduce(function (n, en) { return n + en.w + 4; }, 0);
           var step = total > area.w && list.length > 1 ? (area.w - last.w) / (total - last.w - 4) : 1;
-          var x = area.x;
+          var x = (z === 'deck' && total < area.w && list.some(function (e) { return e.key === 'pallet'; })) ? area.x + area.w - total + 4 : area.x;
           list.forEach(function (en) {
             if (en.el.parentNode !== host) { en.el.classList.add('snap'); host.appendChild(en.el); en.zone = z; }
             en.el.style.width = (en.w * u) + 'px'; en.el.style.height = (en.h * u) + 'px';
@@ -1192,7 +1236,7 @@ body.driving footer { padding-bottom: 96px; }
       var leave = function () {
         if (!shown) return;
         shown = false; token++;
-        tween(function () { return btx; }, function (v) { btx = v; }, -(992 * u + 40), 520, ease.inn, function () {
+        tween(function () { return btx; }, function (v) { btx = v; }, -(FRAME * u + 40), 520, ease.inn, function () {
           if (!shown) { bay.hidden = true; rig.style.visibility = ''; }
         });
       };
