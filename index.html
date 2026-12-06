@@ -449,6 +449,22 @@ body.driving footer { padding-bottom: 96px; }
 .strap .r { background-image: url("strap-r.webp"); background-position: left top; }
 .strap .k { flex: none; height: 100%; width: auto; display: block; max-width: none; }
 .strap::after { content: ""; position: absolute; left: 0; right: 0; top: 20.6%; height: 62.2%; background: linear-gradient(90deg, rgba(0,0,0,.5), transparent 12%, transparent 88%, rgba(0,0,0,.5)); }
+
+/* Loading bay: the truck parks at the bottom while an order is built and each item lands on it */
+.bay { position: absolute; left: 0; right: 0; bottom: 0; height: 100%; pointer-events: none; --u: .4912px; }
+.bay[hidden] { display: none; }
+@media (max-width: 760px) { .bay { --u: .307px; } }
+.bt { position: absolute; left: 0; bottom: 3px; width: calc(992 * var(--u)); height: calc(228 * var(--u)); will-change: transform; }
+.bt .pkp, .bt .trl { position: absolute; top: 0; height: 100%; }
+.bt .pkp { left: 0; width: calc(478 * var(--u)); }
+.bt .trl { left: calc(478 * var(--u)); width: calc(514 * var(--u)); will-change: transform; }
+.bt .tilt, .bt .tb { position: absolute; inset: 0; }
+.bt .tilt { transform-origin: calc(51 * var(--u)) calc(186 * var(--u)); will-change: transform; }
+.bt .pkbody, .bt .tbody { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-width: none; clip-path: inset(0 0 calc(5 * var(--u)) 0); }
+.bt .bed, .bt .deck { position: absolute; inset: 0; }
+.bt .rim { position: absolute; height: auto; max-width: none; will-change: transform; }
+.bt .it { position: absolute; display: block; max-width: none; transition: left .3s cubic-bezier(.23,1,.32,1), top .3s cubic-bezier(.23,1,.32,1); will-change: transform; }
+.bt .it.snap { transition: none; }
 </style>
 </head>
 <body>
@@ -776,6 +792,7 @@ body.driving footer { padding-bottom: 96px; }
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) { orderInView = es[es.length - 1].intersectionRatio > .35; syncDock(); }, { threshold: [0, .35, .6] }).observe($('getquote'));
   }
+  var onOrderChange = null;
   function render() {
     var items = chosen();
     $('picked').textContent = '';
@@ -811,6 +828,7 @@ body.driving footer { padding-bottom: 96px; }
     $('empty').hidden = items.length > 0;
     $('towNote').hidden = !chips.some(function (c) { return c.hasAttribute('data-tow') && c.getAttribute('aria-pressed') === 'true'; });
     syncDock();
+    if (onOrderChange) onOrderChange(items, !!e && (e.size === 'truck' || items.indexOf('Car to tow') > -1 || items.indexOf('Food cart or equipment') > -1));
     $('status').textContent = '';
   }
 
@@ -995,6 +1013,144 @@ body.driving footer { padding-bottom: 96px; }
       road.style.backgroundPositionX = Math.round(-y * .5) + 'px, 0';
     };
     var ask = function () { if (!waiting) { waiting = true; requestAnimationFrame(drive); } };
+    // Loading bay: while an order is being built the truck parks at the bottom and each tap drops that item on.
+    (function () {
+      var SPRITE = {
+        'Sofa or chairs': 'sofa', 'Bed or mattress': 'mattress', 'Dresser or table': 'dresser', 'Fridge': 'fridge', 'Stove or oven': 'stove',
+        'Washer or dryer': 'washer', 'Moving help': 'boxes', 'Yard waste and branches': 'palms', 'Trash bags and clutter': 'bags',
+        'Construction debris': 'debris', 'Car to tow': 'car', 'Pallets or cargo': 'pallet', 'Building materials': 'lumber',
+        'Furniture delivery': 'sofa', 'Food cart or equipment': 'foodcart'
+      };
+      var DECK_ONLY = { car: 1, foodcart: 1 };
+      var BED = { x: 290, w: 148, y: 128 }, DECK = { x: 84, w: 420, y: 164 };   // in truck pixels (the truck is 992 wide, 228 tall)
+      var bay = document.createElement('div'); bay.className = 'bay'; bay.hidden = true;
+      bay.innerHTML = '<div class="bt"><div class="trl"><div class="tb"><img class="tbody" src="bay-trailer.webp" alt=""><div class="deck"></div></div></div>' +
+        '<div class="pkp"><div class="tilt"><div class="bed"></div><img class="pkbody" src="bay-pickup.webp" alt=""></div></div></div>';
+      road.appendChild(bay);
+      var bt = bay.querySelector('.bt'), trl = bay.querySelector('.trl'), tb = bay.querySelector('.tb'), tilt = bay.querySelector('.tilt');
+      var bed = bay.querySelector('.bed'), deck = bay.querySelector('.deck'), pkp = bay.querySelector('.pkp');
+      var wheel = function (host, f, x, y, d) {
+        var im = new Image(); im.className = 'rim'; im.alt = ''; im.src = f;
+        im.style.cssText = 'left:calc(' + x + ' * var(--u));top:calc(' + y + ' * var(--u));width:calc(' + d + ' * var(--u))'; host.appendChild(im); return im;
+      };
+      var pkRims = [wheel(pkp, 'bay-rim-0.webp', 42.1, 155.8, 62), wheel(pkp, 'bay-rim-1.webp', 333.9, 156.7, 62)];
+      var trRims = [wheel(trl, 'bay-rim-2.webp', 250.5, 159.7, 59), wheel(trl, 'bay-rim-3.webp', 320.3, 159.8, 58)];
+      var u = 1, btx = 0, trx = 0, shown = false, attached = false, token = 0, entries = [], prev = [], wantTrailer = false, inView = false;
+      var unit = function () { u = pkp.offsetHeight / 228 || .49; };
+      var ease = { out: function (p) { return 1 - Math.pow(1 - p, 3); }, inn: function (p) { return p * p; } };
+      var apply = function () {
+        bt.style.transform = 'translate3d(' + Math.round(btx) + 'px,0,0)'; trl.style.transform = 'translate3d(' + Math.round(trx) + 'px,0,0)';
+        pkRims.forEach(function (r) { r.style.transform = 'rotate(' + (btx / (r.offsetWidth * .5)).toFixed(3) + 'rad)'; });
+        trRims.forEach(function (r) { r.style.transform = 'rotate(' + ((btx + trx) / (r.offsetWidth * .5)).toFixed(3) + 'rad)'; });
+      };
+      var tween = function (get, set, to, dur, fn, done) {
+        var from = get(), t0 = 0;
+        var f = function (now) {
+          if (!t0) t0 = now;
+          var p = Math.min(1, (now - t0) / dur); set(from + (to - from) * fn(p)); apply();
+          if (p < 1) requestAnimationFrame(f); else if (done) done();
+        };
+        requestAnimationFrame(f);
+      };
+      var park = function () { return Math.max(0, Math.round((road.clientWidth - 992 * u) / 2)); };
+      var away = function () { return road.clientWidth + 40; };
+      // The truck sags on its springs when weight lands, then settles back.
+      var squat = function (where, amp) {
+        if (where === 'deck') {
+          tb.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(' + (3.2 * u * amp).toFixed(1) + 'px)', offset: .25 }, { transform: 'translateY(' + (-1.2 * u).toFixed(1) + 'px)', offset: .6 }, { transform: 'translateY(0)' }], { duration: 620, easing: 'ease-out' });
+        } else {
+          tilt.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(' + (1.15 * amp).toFixed(2) + 'deg)', offset: .22 }, { transform: 'rotate(' + (-.35 * amp).toFixed(2) + 'deg)', offset: .55 }, { transform: 'rotate(' + (.12 * amp).toFixed(2) + 'deg)', offset: .78 }, { transform: 'rotate(0deg)' }], { duration: 700, easing: 'ease-out' });
+        }
+      };
+      var layout = function () {
+        unit();
+        var bedUsed = 0, over = false, rows = { bed: [], deck: [] };
+        entries.forEach(function (en) {
+          if (!en.w || en.gone) return;
+          var fits = !DECK_ONLY[en.key] && bedUsed + en.w <= BED.w;
+          if (fits) { rows.bed.push(en); bedUsed += en.w + 4; } else { rows.deck.push(en); over = true; }
+        });
+        var want = wantTrailer || over;
+        if (want !== attached) {
+          attached = want;
+          if (shown) {
+            token++;
+            tween(function () { return trx; }, function (v) { trx = v; }, attached ? 0 : away(), attached ? 700 : 560, attached ? ease.out : ease.inn, attached ? function () { squat('bed', .9); } : null);
+          } else { trx = attached ? 0 : away(); apply(); }
+        }
+        ['bed', 'deck'].forEach(function (z) {
+          var area = z === 'bed' ? BED : DECK, host = z === 'bed' ? bed : deck, list = rows[z];
+          if (!list.length) return;
+          var last = list[list.length - 1];
+          var total = list.reduce(function (n, en) { return n + en.w + 4; }, 0);
+          var step = total > area.w && list.length > 1 ? (area.w - last.w) / (total - last.w - 4) : 1;
+          var x = area.x;
+          list.forEach(function (en) {
+            if (en.el.parentNode !== host) { en.el.classList.add('snap'); host.appendChild(en.el); en.zone = z; }
+            en.el.style.width = (en.w * u) + 'px'; en.el.style.height = (en.h * u) + 'px';
+            en.el.style.left = (x * u) + 'px'; en.el.style.top = ((area.y - en.h) * u) + 'px';
+            x += (en.w + 4) * step;
+          });
+        });
+        entries.forEach(function (en) {
+          if (!en.el.classList.contains('snap') || !en.el.parentNode) return;
+          void en.el.offsetWidth;
+          if (en.drop && shown) {
+            var d = Math.round(300 * u), t = 420, wait = en.wait || 0;
+            en.el.animate([{ transform: 'translateY(' + (-d) + 'px)', opacity: 0, offset: 0 }, { transform: 'translateY(' + (-d * .7) + 'px)', opacity: 1, offset: .08 },
+              { transform: 'translateY(0)', offset: .7, easing: 'ease-out' }, { transform: 'translateY(' + (-5 * u).toFixed(1) + 'px)', offset: .84, easing: 'ease-in' }, { transform: 'translateY(0)', offset: 1 }],
+              { duration: t, delay: wait, easing: 'cubic-bezier(.5,0,.9,.5)', fill: 'backwards' });
+            (function (z, n) { setTimeout(function () { squat(z, .7 + Math.min(.5, n * .12)); }, wait + t * .7); })(en.zone, entries.length);
+          }
+          en.drop = false; en.wait = 0; en.el.classList.remove('snap');
+        });
+      };
+      var enter = function () {
+        if (shown) return;
+        shown = true; token++; unit(); bay.hidden = false; rig.style.visibility = 'hidden';
+        btx = road.clientWidth + 20; trx = attached ? 0 : away(); apply(); layout();
+        tween(function () { return btx; }, function (v) { btx = v; }, park(), 650, ease.out);
+      };
+      var leave = function () {
+        if (!shown) return;
+        shown = false; token++;
+        tween(function () { return btx; }, function (v) { btx = v; }, -(992 * u + 40), 520, ease.inn, function () {
+          if (!shown) { bay.hidden = true; rig.style.visibility = ''; }
+        });
+      };
+      var refresh = function () { if (inView && prev.length > 0) enter(); else leave(); };
+      var make = function (name) {
+        var key = SPRITE[name]; if (!key) return null;
+        var en = { name: name, key: key, el: new Image(), w: 0, h: 0, drop: false, wait: 0 };
+        en.el.className = 'it snap'; en.el.alt = '';
+        en.el.onload = function () { en.w = en.el.naturalWidth / 2; en.h = en.el.naturalHeight / 2; layout(); };
+        en.el.onerror = function () { en.gone = true; en.el.remove(); };
+        en.el.src = 'item-' + key + '.webp';
+        return en;
+      };
+      onOrderChange = function (names, trailer) {
+        wantTrailer = trailer;
+        var wasShown = shown;
+        prev.filter(function (n) { return names.indexOf(n) < 0; }).forEach(function (n) {
+          entries.filter(function (en) { return en.name === n; }).forEach(function (en) {
+            en.gone = true;
+            en.el.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(.55)' }], { duration: 220, easing: 'ease-in', fill: 'forwards' }).onfinish = function () { en.el.remove(); };
+          });
+          entries = entries.filter(function (en) { return en.name !== n; });
+        });
+        names.filter(function (n) { return prev.indexOf(n) < 0; }).forEach(function (n) {
+          var en = make(n); if (!en) return;
+          en.drop = inView; en.wait = wasShown ? 0 : 520;
+          entries.push(en);
+        });
+        prev = names.slice();
+        refresh(); layout();
+      };
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) { inView = es[es.length - 1].isIntersecting; refresh(); }, { threshold: 0 }).observe($('services'));
+      }
+      window.addEventListener('resize', function () { if (shown) { layout(); btx = park(); apply(); } });
+    })();
     road.classList.add('away');
     road.hidden = false;
     document.body.classList.add('driving');
