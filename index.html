@@ -97,8 +97,12 @@ header { position: sticky; top: 0; z-index: 20; background: var(--navy); color: 
 .bar .btn { min-height: 42px; padding: 8px 16px; font-size: .93rem; white-space: nowrap; }
 .callpair { display: flex; gap: 8px; align-items: center; }
 .bar .btn.alt { background: transparent; color: #fff; border-color: #ffffff59; }
-.bar .btn.alt:hover { border-color: var(--orange); color: var(--orange); }
+.bar .btn.alt:hover { border-color: #25D366; }
+.bar .btn .ico { width: 17px; height: 17px; }
+.bar .btn.wa .ico { fill: #25D366; width: 19px; height: 19px; }
+.bar .btn.wa { gap: 7px; }
 @media (max-width: 560px) {
+  .bar .btn .wl { display: none; }
   .callpair { flex-direction: column; align-items: stretch; gap: 4px; }
   .bar .btn { min-height: 30px; padding: 4px 12px; font-size: .78rem; border-width: 1.5px; }
 }
@@ -521,8 +525,8 @@ body.driving footer { padding-bottom: 96px; }
       </ul>
     </nav>
     <div class="callpair">
-      <a class="btn btn-lamp" href="tel:+12428284285">Call 828-HAUL</a>
-      <a class="btn alt" href="tel:+12424377111" aria-label="Or call 437 7111 directly">437-7111</a>
+      <a class="btn btn-lamp" href="tel:+12428284285"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Call 828-HAUL</a>
+      <a class="btn alt wa" href="https://wa.me/12424377111" target="_blank" rel="noopener" aria-label="WhatsApp 437 7111"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span><span class="wl">WhatsApp </span>437-7111</span></a>
     </div>
   </div>
 </header>
@@ -564,7 +568,7 @@ body.driving footer { padding-bottom: 96px; }
       <div id="items">
         <fieldset class="job reveal" data-rig="plants">
           <legend class="sr">Christmas tree pickup</legend>
-          <div class="ph"><img src="group-tree.jpg" width="900" height="675" loading="lazy" alt="A white pickup with a cut Christmas tree tied down in the bed with a red strap, under a string of lights"><h3 aria-hidden="true">Christmas tree pickup</h3><p class="hint">Tap if you have a tree to take away</p><b class="count" hidden></b></div>
+          <div class="ph"><img src="group-tree.jpg" width="900" height="675" loading="lazy" alt="A white pickup with a cut Christmas tree tied down in the bed with a red strap, under a string of lights"><h3 aria-hidden="true">Christmas tree pickup</h3><p class="hint">Holiday special, from $50. Tap if you have a tree to take away</p><b class="count" hidden></b></div>
           <div class="chips"><button type="button" class="chip" aria-pressed="false">Christmas tree pickup</button></div>
         </fieldset>
         <fieldset class="job reveal" data-rig="pallet">
@@ -645,6 +649,14 @@ body.driving footer { padding-bottom: 96px; }
           <p>Extra trips from $25 depending on distance.</p>
         </div>
         <a class="btn btn-line" href="#getquote" data-plan="Single item / One run at $75">Quote this</a>
+      </div>
+      <div class="rate reveal">
+        <p class="num">$50<small>holiday special,<br>starting price</small></p>
+        <div>
+          <h3>Christmas tree pickup</h3>
+          <p>Your cut tree, taken away. No truck needed on your end.</p>
+        </div>
+        <a class="btn btn-line" href="#getquote" data-plan="Christmas tree pickup from $50" data-pick-tree>Quote this</a>
       </div>
     </div>
     <p class="fine">All prices are confirmed before any work begins. Free quote, always.</p>
@@ -786,12 +798,15 @@ body.driving footer { padding-bottom: 96px; }
     var car = items.indexOf('Car to tow') > -1;
     var moving = items.indexOf('Moving help') > -1;
     var cart = items.indexOf('Food cart or equipment') > -1;
-    var stuff = items.filter(function (i) { return i !== 'Car to tow' && i !== 'Moving help' && i !== 'Food cart or equipment'; });
-    var size = stuff.length || sizePicked ? (sizePicked || (stuff.length === 1 ? 'run' : stuff.length >= 3 ? 'truck' : 'unsure')) : '';
+    var tree = items.indexOf('Christmas tree pickup') > -1;
+    var stuff = items.filter(function (i) { return i !== 'Car to tow' && i !== 'Moving help' && i !== 'Food cart or equipment' && i !== 'Christmas tree pickup'; });
+    var size = stuff.length || (sizePicked && !tree) ? (sizePicked || (stuff.length === 1 ? 'run' : stuff.length >= 3 ? 'truck' : 'unsure')) : '';
     var total = 0, from = false, why = [], extra = [];
     if (size === 'run') { total += 75; why.push('one item or one run $75'); extra.push('Extra trips from $25.'); }
     if (size === 'truck') { total += 150; from = true; why.push('truck and trailer from $150'); extra.push('Extra runs from $100.'); }
     if (size === 'unsure') { total += 75; from = true; why.push('hauling from $75, sized from your photo'); }
+    if (tree && size === 'truck') extra.push('Your tree rides in the load.');
+    else if (tree) { total += 50; from = true; why.push('Christmas tree pickup from $50, holiday special'); }
     if (car) { total += 95; why.push('local car tow $95'); }
     if (moving) extra.push('Moving help is priced with you.');
     if (cart) extra.push('Carts and equipment are priced with you.');
@@ -800,7 +815,7 @@ body.driving footer { padding-bottom: 96px; }
     return {
       size: size,
       price: total ? (from ? 'from $' : '$') + total : "I'll price it",
-      why: (line ? line.charAt(0).toUpperCase() + line.slice(1) + '. ' : '') + extra.join(' ') + ' Final price confirmed before work begins.'
+      why: (line ? line.charAt(0).toUpperCase() + line.slice(1) + '. ' : '') + (extra.length ? extra.join(' ') + ' ' : '') + 'Final price confirmed before work begins.'
     };
   }
 
@@ -913,6 +928,7 @@ body.driving footer { padding-bottom: 96px; }
     link.addEventListener('click', function () {
       var p = link.getAttribute('data-plan');
       if (link.hasAttribute('data-pick-tow')) document.querySelector('[data-tow]').setAttribute('aria-pressed', 'true');
+      else if (link.hasAttribute('data-pick-tree')) chips.forEach(function (c) { if (c.textContent.trim() === 'Christmas tree pickup') c.setAttribute('aria-pressed', 'true'); });
       else sizePicked = p.indexOf('Truck') === 0 ? 'truck' : 'run';
       render();
     });
