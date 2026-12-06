@@ -1113,7 +1113,10 @@ body.driving footer { padding-bottom: 96px; }
         var lag = Math.max(0, busyUntil - performance.now()), t0 = (en.wait || 0) + lag;
         var inBed = en.zone !== 'deck';
         var FH = 164, GROUND = 218, EXT = 62, LOW = 83, CARRY = inBed ? 0 : 35;
-        var dest = (inBed ? 0 : 478) + parseFloat(en.el.style.left) / u - 1 + EXT;   // where the fork frame stops (tips = pallet's front edge)
+        var hostOff = inBed ? 0 : 478, finalLeft = hostOff + parseFloat(en.el.style.left) / u;
+        var Xmin = (inBed ? 506 : 998) - 73.4;                 // the mast can come no closer than the tail of the truck or trailer
+        var dest = finalLeft - 1 + EXT, push = dest < Xmin;     // where the fork frame stops (tips = pallet's front edge)
+        if (push) dest = Xmin;
         var from = (cw() - btx) / u + 12, back = dest + 120;
         var css = function (o) { return Object.keys(o).map(function (k) { return k + ':' + o[k]; }).join(';'); };
         var U = function (n) { return 'calc(' + n + ' * var(--u))'; };
@@ -1142,19 +1145,32 @@ body.driving footer { padding-bottom: 96px; }
         };
         pose();
         var io = function (p) { return p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; };
+        var palletAt = function (left) { en.el.style.left = ((left - hostOff) * u) + 'px'; };
         var steps = [
           { d: 800, f: function (p) { X = from + (back - from) * ease.out(p); } },        // drive up behind the truck, forks low
           { d: 380, f: function (p) { L = LOW + (CARRY - LOW) * io(p); } },                // lift the pallet to bed height
-          { d: 900, f: function (p) { X = back + (dest - back) * io(p); } },               // push it in with the forks
+          { d: 900, f: function (p) { X = back + (dest - back) * io(p); } },               // reach in with the forks
           { d: 300, f: function (p) { L = CARRY + 3 * io(p); }, on: function () {          // set it down
+              if (push) palletAt(dest - EXT + 1);
               load.style.visibility = 'hidden'; en.el.style.opacity = '';
               en.el.animate([{ transform: 'translateY(' + (-3 * u) + 'px)' }, { transform: 'translateY(0)' }], { duration: 150, easing: 'ease-in' });
-              squat(en.zone, 1); } },
-          { d: 650, f: function (p) { X = dest + (back - dest) * io(p); } },               // back the forks out
-          { d: 320, f: function (p) { L = CARRY + 3 + (LOW - CARRY - 3) * io(p); } },
-          { d: 500, f: function (p) { X = back + (from - back) * ease.inn(p); } }
+              squat(en.zone, 1); } }
         ];
-        var done = function () { fk.remove(); if (gate) gate.remove(); en.el.style.opacity = ''; };
+        if (push) {
+          var at = dest - EXT + 1, clear = dest + en.w + 4, endX = finalLeft + EXT + en.w;
+          steps.push(
+            { d: 450, f: function (p) { X = dest + (clear - dest) * io(p); } },                      // slide the forks out from under it
+            { d: 250, f: function (p) { L = CARRY + 3 + (-8 - 3) * io(p); } },                      // lift them level with its edge
+            { d: 1100, f: function (p) { X = clear + (endX - clear) * io(p); palletAt(Math.max(at, X - EXT - en.w)); } },   // shove it up the bed
+            { d: 450, f: function (p) { X = endX + (back - endX) * io(p); } },
+            { d: 300, f: function (p) { L = CARRY - 8 + (LOW - CARRY + 8) * io(p); } });
+        } else {
+          steps.push(
+            { d: 650, f: function (p) { X = dest + (back - dest) * io(p); } },               // back the forks out
+            { d: 320, f: function (p) { L = CARRY + 3 + (LOW - CARRY - 3) * io(p); } });
+        }
+        steps.push({ d: 500, f: function (p) { X = back + (from - back) * ease.inn(p); } });
+        var done = function () { fk.remove(); if (gate) gate.remove(); en.el.style.opacity = ''; if (!en.gone) layout(); };
         var run = function (i) {
           if (en.gone || i >= steps.length) { done(); return; }
           var st = steps[i], s0 = 0; if (st.on) st.on();
@@ -1199,11 +1215,11 @@ body.driving footer { padding-bottom: 96px; }
           var last = list[list.length - 1];
           var total = list.reduce(function (n, en) { return n + en.w + 4; }, 0);
           var step = total > area.w && list.length > 1 ? (area.w - last.w) / (total - last.w - 4) : 1;
-          var rear = z === 'bed' ? 438 : area.x + area.w;   // the bed ends at the tail lights, a little short of the sprite edge
-          var x = list.some(function (e) { return e.key === 'pallet'; }) ? Math.max(area.x, rear - total + 4) : area.x;
+          var x = area.x;
           list.forEach(function (en) {
             if (en.el.parentNode !== host) { en.el.classList.add('snap'); host.appendChild(en.el); en.zone = z; }
             en.el.style.width = (en.w * u) + 'px'; en.el.style.height = (en.h * u) + 'px';
+            if (en.key === 'pallet') x = Math.max(x, z === 'bed' ? 296 : 300);   // as far in as the forks can push it
             en.el.style.left = (x * u) + 'px'; en.el.style.top = ((area.y - en.h) * u) + 'px';
             x += (en.w + 4) * step;
           });
