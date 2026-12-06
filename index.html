@@ -89,6 +89,16 @@ h3 { font-size: 1.25rem; }
 header { position: sticky; top: 0; z-index: 20; background: var(--navy); color: #fff; }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; height: 68px; }
 .brand { font-family: "Archivo Black", sans-serif; font-size: clamp(.98rem, 3.9vw, 1.25rem); text-decoration: none; white-space: nowrap; }
+.brand { display: inline-flex; align-items: center; gap: 12px; }
+.brand .mk { position: relative; display: block; flex: none; height: 32px; aspect-ratio: 480 / 172; }
+.brand .mk img { display: block; width: 100%; height: 100%; }
+/* a light sweeps across the mark once, then again when you point at it */
+.brand .mk::after { content: ""; position: absolute; inset: 0; -webkit-mask: url("logo-mark.webp") center / 100% 100% no-repeat; mask: url("logo-mark.webp") center / 100% 100% no-repeat; background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / .85) 50%, transparent 62%) -120% 0 / 220% 100% no-repeat; pointer-events: none; }
+.brand .mk::after { animation: mksweep 1.1s 1.6s ease-out 1 both; }
+.brand:hover .mk::after, .brand:focus-visible .mk::after { animation: mksweep 1.1s ease-out 1 both; }
+@keyframes mksweep { from { background-position: -120% 0; } to { background-position: 220% 0; } }
+.holdxl .brand .mk::after { animation: none; background-position: -120% 0; }
+@media (prefers-reduced-motion: reduce) { .brand .mk::after, .brand:hover .mk::after { animation: none; display: none; } }
 .brand b { font-weight: 400; color: var(--orange); }
 .brand i { font-style: normal; color: var(--blue); }
 .nav { display: flex; gap: 28px; list-style: none; font-weight: 600; font-size: .96rem; }
@@ -102,6 +112,9 @@ header { position: sticky; top: 0; z-index: 20; background: var(--navy); color: 
 .bar .btn.wa .ico { fill: #25D366; width: 19px; height: 19px; }
 .bar .btn.wa { gap: 7px; }
 @media (max-width: 560px) {
+  .brand { flex-direction: column; align-items: flex-start; gap: 5px; }
+  .brand .mk { height: 21px; }
+  .brand .nm { font-size: .82rem; line-height: 1; }
   .bar .btn .wl { display: none; }
   .callpair { flex-direction: column; align-items: stretch; gap: 4px; }
   .bar .btn { min-height: 30px; padding: 4px 12px; font-size: .78rem; border-width: 1.5px; }
@@ -514,7 +527,7 @@ body.driving footer { padding-bottom: 96px; }
 
 <header>
   <div class="wrap bar">
-    <a class="brand" href="#main"><b>Major</b> Moves <i>Trucking</i></a>
+    <a class="brand" href="#main" aria-label="Major Moves Trucking, home"><span class="mk" aria-hidden="true"><img src="logo-mark.webp" width="480" height="172" alt=""></span><span class="nm"><b>Major</b> Moves <i>Trucking</i></span></a>
     <nav aria-label="Primary">
       <ul class="nav">
         <li><a href="#services">What I haul</a></li>
