@@ -443,6 +443,15 @@ body.driving footer { padding-bottom: 96px; }
 
 /* Opening: the hero photo comes strapped down, then the ratchets let go */
 .lash { position: fixed; inset: 0; z-index: 120; overflow: hidden; pointer-events: none; }
+.wrapfx { position: fixed; inset: 0; z-index: 118; pointer-events: none; overflow: hidden; mix-blend-mode: screen; }
+.wrapfx .fh { position: absolute; top: 0; bottom: 0; width: 50%; will-change: transform, opacity; }
+.wrapfx .fh.l { left: 0; transform-origin: 0 50%; }
+.wrapfx .fh.r { right: 0; transform-origin: 100% 50%; }
+.wrapfx .fh i { position: absolute; top: 0; height: 100%; width: 200%; background-size: cover; background-position: center; filter: brightness(1.2) contrast(1.1); }
+.wrapfx .fh.l i { left: 0; }
+.wrapfx .fh.r i { right: 0; }
+.wrapfx .cut { position: absolute; left: calc(50% - 1px); top: 0; width: 2px; height: 100%; transform-origin: 50% 0; transform: scaleY(0); background: linear-gradient(#fff, rgba(255,255,255,.7)); box-shadow: 0 0 6px 1px rgba(255,255,255,.8); }
+.knife { position: fixed; top: 0; z-index: 125; pointer-events: none; height: var(--kh); width: auto; max-width: none; filter: drop-shadow(0 6px 8px rgba(0,0,0,.5)); will-change: transform; transform: translateY(-120%); }
 .lash .sx { position: absolute; left: 50%; top: 50%; }
 .lash .sx > div { display: flex; align-items: center; width: 100%; height: 100%; filter: drop-shadow(0 0 1px rgba(0,0,0,.75)) drop-shadow(0 4px 5px rgba(0,0,0,.45)); will-change: transform; }
 .lash .sx img { flex: none; width: auto; max-width: none; display: block; }
@@ -942,10 +951,10 @@ body.driving footer { padding-bottom: 96px; }
       if (!pic || (!again && (window.scrollY > 40 || location.hash || window.matchMedia('(prefers-reduced-motion: reduce)').matches))) return;
       try { if (!again && sessionStorage.getItem('swept')) return; sessionStorage.setItem('swept', '1'); } catch (e) {}
       var K = /[?&]slow\b/.test(location.search) ? 6 : 1;
-      var done = false, lash = null, need = 3;
+      var done = false, lash = null, film = null, knife = null, need = 5;
       var finish = function () {
         if (done) return; done = true;
-        if (lash) lash.remove();
+        if (lash) lash.remove(); if (film) film.remove(); if (knife) knife.remove();
         window.removeEventListener('scroll', finish); window.removeEventListener('pointerdown', finish); window.removeEventListener('keydown', finish);
       };
       var go = function () {
@@ -991,13 +1000,37 @@ body.driving footer { padding-bottom: 96px; }
           { transform: 'scale(.972)', offset: 0 }, { transform: 'scale(.972)', offset: .45 },
           { transform: 'scale(1.016)', offset: .68, easing: 'ease-out' }, { transform: 'scale(1)', offset: .85, easing: 'ease-in-out' }, { transform: 'scale(1)' }
         ], { duration: 1700 * K, easing: 'ease-in', fill: 'none' });
+        // The page is shrink-wrapped under the straps. Once they let go a box cutter drops down the middle, slits the film,
+        // and the two halves peel back like doors, from the centre cut outwards.
+        film = document.createElement('div'); film.className = 'wrapfx'; film.setAttribute('aria-hidden', 'true');
+        film.innerHTML = '<div class="fh l"><i style="background-image:url(' + wrapSrc + ')"></i></div><div class="fh r"><i style="background-image:url(' + wrapSrc + ')"></i></div><div class="cut"></div>';
+        document.body.insertBefore(film, lash);
+        var kimg = new Image(); kimg.src = 'knife.webp';
+        var KH = Math.max(190, Math.min(380, vh * .42)), KW = KH * 125 / 560, TIP = .64;
+        knife = kimg; knife.className = 'knife'; knife.alt = ''; knife.style.setProperty('--kh', KH + 'px'); knife.style.left = (vw / 2 - TIP * KW) + 'px';
+        document.body.appendChild(knife);
+        var T0 = 900, CUT = 750, travel = vh + KH, cutMs = CUT * vh / travel;   // the slit reaches the bottom just as the blade tip does
+        var ks = { duration: CUT * K, delay: T0 * K, easing: 'cubic-bezier(.45,.05,.55,.95)', fill: 'both' };
+        knife.animate([{ transform: 'translateY(-100%) rotate(0deg)' }, { transform: 'translateY(' + vh + 'px) rotate(0deg)' }], ks);
+        film.querySelector('.cut').animate([{ transform: 'scaleY(0)', opacity: 1, offset: 0 }, { transform: 'scaleY(1)', opacity: 1, offset: 1 }],
+          { duration: cutMs * K, delay: T0 * K, easing: 'cubic-bezier(.45,.05,.55,.95)', fill: 'both' });
+        film.querySelector('.cut').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260 * K, delay: (T0 + CUT + 40) * K, fill: 'both' });
+        var PEEL = T0 + CUT - 120;
+        [['l', -1, 0], ['r', 1, 70]].forEach(function (c) {
+          var h = film.querySelector('.fh.' + c[0]);
+          var rot = function (a, x) { return 'perspective(1100px) translateX(' + (x * c[1]) + 'px) rotateY(' + (a * c[1]) + 'deg)'; };
+          h.animate([{ transform: rot(0, 0), opacity: 1, offset: 0 }, { transform: rot(-6, 10), opacity: 1, offset: .22 },
+            { transform: rot(-52, 40), opacity: 1, offset: .62 }, { transform: rot(-86, 90), opacity: 0, offset: 1 }],
+            { duration: 950 * K, delay: (PEEL + c[2]) * K, easing: 'cubic-bezier(.5,0,.85,.45)', fill: 'both' });
+        });
         window.addEventListener('scroll', finish, { passive: true }); window.addEventListener('pointerdown', finish); window.addEventListener('keydown', finish);
-        setTimeout(finish, 1700 * K);
+        setTimeout(finish, (PEEL + 70 + 950 + 120) * K);
       };
-      ['strap-buckle.webp', 'strap-hook.webp', 'strap-tile.webp'].forEach(function (f) {
+      var wrapSrc = window.innerHeight > window.innerWidth ? 'wrap-tall.webp' : 'wrap-wide.webp';
+      ['strap-buckle.webp', 'strap-hook.webp', 'strap-tile.webp', 'knife.webp', wrapSrc].forEach(function (f) {
         var im = new Image(); im.onload = function () { if (--need === 0) go(); }; im.onerror = finish; im.src = f;
       });
-      setTimeout(finish, 6000 * K);
+      setTimeout(finish, 9000 * K);
     })();
     var zonesFor = function () {
       var vh = window.innerHeight, sy = window.scrollY, segs = [];
