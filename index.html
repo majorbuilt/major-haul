@@ -460,7 +460,7 @@ body.driving footer { padding-bottom: 96px; }
 .bt .trl { left: calc(478 * var(--u)); width: calc(514 * var(--u)); will-change: transform; }
 .bt .tilt, .bt .tb { position: absolute; inset: 0; }
 .bt .tilt { transform-origin: calc(51 * var(--u)) calc(186 * var(--u)); will-change: transform; }
-.bt .pkbody, .bt .tbody { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-width: none; clip-path: inset(0 0 calc(5 * var(--u)) 0); }
+.bt .pkbody, .bt .tbody, .bt .tfx { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-width: none; clip-path: inset(0 0 calc(5 * var(--u)) 0); }
 .bt .bed, .bt .deck { position: absolute; inset: 0; }
 .bt .rim { position: absolute; height: auto; max-width: none; will-change: transform; }
 .bt .it { position: absolute; display: block; max-width: none; transition: left .3s cubic-bezier(.23,1,.32,1), top .3s cubic-bezier(.23,1,.32,1); will-change: transform; }
@@ -1034,10 +1034,10 @@ body.driving footer { padding-bottom: 96px; }
       };
       // How much of the bed each thing takes up (the bed holds 3). Long loads and vehicles only ride the trailer.
       var PTS = { sofa: 2, armchair: 1, mattress: 2, dresser: 1.5, table: 1.5, fridge: 2, stove: 1.5, washer: 2, boxes: 1, dolly: 1, wrapped: 1.5, pallet: 2, palms: 2, bags: 1.5, debris: 2, lumber: 2 };
-      var VEH = { car: 1, foodcart: 1 }, PREF_DECK = { pallet: 1 }, FRAME = 1150;   // a vehicle rides the trailer on its own
+      var VEH = { car: 1, foodcart: 1 }, PREF_DECK = { pallet: 1, lumber: 1 }, FRAME = 1150;   // a vehicle rides the trailer on its own
       var BED = { x: 288, w: 182, y: 128 }, DECK = { x: 84, w: 420, y: 164 };   // in truck pixels (the truck is 992 wide, 228 tall)
       var bay = document.createElement('div'); bay.className = 'bay'; bay.hidden = true;
-      bay.innerHTML = '<div class="bt"><div class="trl"><div class="tb"><img class="tbody" src="bay-trailer.webp" alt=""><div class="deck"></div></div></div>' +
+      bay.innerHTML = '<div class="bt"><div class="trl"><div class="tb"><img class="tbody" src="bay-trailer.webp" alt=""><div class="deck"></div><img class="tfx" src="bay-trailer-fx.webp" alt=""></div></div>' +
         '<div class="pkp"><div class="tilt"><div class="bed"></div><img class="pkbody" src="bay-pickup.webp" alt=""></div></div></div>';
       road.appendChild(bay);
       var tripTag = document.createElement('div'); tripTag.className = 'trip'; tripTag.hidden = true; bay.appendChild(tripTag);
