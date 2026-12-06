@@ -95,6 +95,13 @@ header { position: sticky; top: 0; z-index: 20; background: var(--navy); color: 
 .nav a { text-decoration: none; }
 .nav a:hover { color: var(--orange); }
 .bar .btn { min-height: 42px; padding: 8px 16px; font-size: .93rem; white-space: nowrap; }
+.callpair { display: flex; gap: 8px; align-items: center; }
+.bar .btn.alt { background: transparent; color: #fff; border-color: #ffffff59; }
+.bar .btn.alt:hover { border-color: var(--orange); color: var(--orange); }
+@media (max-width: 560px) {
+  .callpair { flex-direction: column; align-items: stretch; gap: 4px; }
+  .bar .btn { min-height: 30px; padding: 4px 12px; font-size: .78rem; border-width: 1.5px; }
+}
 @media (max-width: 860px) { .nav { display: none; } }
 @media (max-width: 360px) { .bar .btn { display: none; } }
 
@@ -505,7 +512,10 @@ body.driving footer { padding-bottom: 96px; }
         <li><a href="#faq">Questions</a></li>
       </ul>
     </nav>
-    <a class="btn btn-lamp" href="tel:+12428284285">Call 828-HAUL</a>
+    <div class="callpair">
+      <a class="btn btn-lamp" href="tel:+12428284285">Call 828-HAUL</a>
+      <a class="btn alt" href="tel:+12424377111" aria-label="Or call 437 7111 directly">437-7111</a>
+    </div>
   </div>
 </header>
 
