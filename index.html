@@ -442,13 +442,14 @@ body.driving footer { padding-bottom: 96px; }
 }
 
 /* Opening: the hero photo comes strapped down, then the ratchets let go */
-.lash { position: absolute; z-index: 3; overflow: hidden; pointer-events: none; }
-.strap { position: absolute; left: -60%; right: -60%; display: flex; filter: drop-shadow(0 3px 4px rgba(0,0,0,.5)); will-change: transform; }
-.strap i { flex: 1 1 0; min-width: 0; background-repeat: repeat-x; background-size: auto 100%; }
-.strap .l { background-image: url("strap-l.webp"); background-position: right top; }
-.strap .r { background-image: url("strap-r.webp"); background-position: left top; }
-.strap .k { flex: none; height: 100%; width: auto; display: block; max-width: none; }
-.strap::after { content: ""; position: absolute; left: 0; right: 0; top: 20.6%; height: 62.2%; background: linear-gradient(90deg, rgba(0,0,0,.5), transparent 12%, transparent 88%, rgba(0,0,0,.5)); }
+.lash { position: fixed; inset: 0; z-index: 120; overflow: hidden; pointer-events: none; }
+.lash .sx { position: absolute; left: 50%; top: 50%; }
+.lash .sx > div { display: flex; align-items: center; width: 100%; height: 100%; filter: drop-shadow(0 4px 5px rgba(0,0,0,.45)); will-change: transform; }
+.lash .sx img { flex: none; width: auto; max-width: none; display: block; }
+.lash .sx .h { height: calc(var(--T) * 1.4347); }
+.lash .sx .m { transform: scaleX(-1); }
+.lash .sx .k { height: calc(var(--T) * 1.608); }
+.lash .sx i { flex: 1 1 0; min-width: 0; height: calc(var(--T) * 1.4347); background: url("strap-tile.webp") repeat-x 0 50% / auto 100%; }
 
 /* Loading bay: the truck parks at the bottom while an order is built and each item lands on it */
 .bay { position: absolute; left: 0; right: 0; bottom: 0; height: 100%; pointer-events: none; --u: .4912px; }
@@ -934,46 +935,51 @@ body.driving footer { padding-bottom: 96px; }
     // across once while you scroll through that stretch, so one is always gone before the next arrives.
     var byName = {};
     legs.forEach(function (l, i) { byName[l.n] = i; });
-    // Opening: the hero photo arrives ratchet-strapped. The straps click, then whip off and the load settles.
+    // Opening: the page arrives ratchet-strapped corner to corner. The straps click, the hooks let go and they whip off.
     (function () {
       var photo = document.querySelector('.hero-photo'), pic = photo && photo.querySelector('img');
       var again = /[?&]intro\b/.test(location.search);
-      if (!pic || (!again && (window.scrollY > 40 || location.hash))) return;
+      if (!pic || (!again && (window.scrollY > 40 || location.hash || window.matchMedia('(prefers-reduced-motion: reduce)').matches))) return;
       try { if (!again && sessionStorage.getItem('swept')) return; sessionStorage.setItem('swept', '1'); } catch (e) {}
       var K = /[?&]slow\b/.test(location.search) ? 6 : 1;
-      var buckle = new Image(), done = false, lash = null;
+      var done = false, lash = null, need = 3;
       var finish = function () {
         if (done) return; done = true;
         if (lash) lash.remove();
         window.removeEventListener('scroll', finish); window.removeEventListener('pointerdown', finish); window.removeEventListener('keydown', finish);
       };
-      buckle.onerror = finish;
-      buckle.onload = function () {
+      var go = function () {
         if (done) return;
-        var W = pic.offsetWidth, H = pic.offsetHeight;
-        if (!W || !H) return finish();
-        lash = document.createElement('div'); lash.className = 'lash'; lash.setAttribute('aria-hidden', 'true');
-        lash.style.cssText = 'left:' + pic.offsetLeft + 'px;top:' + pic.offsetTop + 'px;width:' + W + 'px;height:' + H + 'px;border-radius:' + getComputedStyle(pic).borderRadius;
-        var T = Math.max(34, Math.min(62, H * .17)), SH = T * 423 / 264, dist = W * 2 + 40;
-        var straps = [[.27, 1, 0], [.73, -1, 240]].map(function (c) {
-          var el = document.createElement('div'); el.className = 'strap';
-          el.style.cssText = 'height:' + SH + 'px;top:' + (H * c[0] - SH * .517) + 'px';
-          el.innerHTML = '<i class="l"></i><img class="k" src="strap-buckle.webp" alt=""><i class="r"></i>';
-          lash.appendChild(el); return { el: el, dir: c[1], delay: c[2] };
+        var vw = window.innerWidth, vh = window.innerHeight;
+        var T = Math.max(34, Math.min(56, Math.min(vw, vh) * .12)), D = Math.hypot(vw, vh), ang = Math.atan2(vh, vw) * 180 / Math.PI;
+        var L = D - 1.8 * T, dist = L + 4 * T;
+        lash = document.createElement('div'); lash.className = 'lash'; lash.setAttribute('aria-hidden', 'true'); lash.style.setProperty('--T', T + 'px');
+        // two straps cross corner to corner, a hook at each end, a ratchet on each a little off centre so they do not collide
+        var straps = [[ang, 1, 0, 34], [-ang, -1, 240, 66]].map(function (c) {
+          var el = document.createElement('div'); el.className = 'sx';
+          el.style.cssText = 'width:' + L + 'px;height:' + T + 'px;margin:' + (-T / 2) + 'px 0 0 ' + (-L / 2) + 'px;transform:rotate(' + c[0] + 'deg)';
+          el.innerHTML = '<div><img class="h m" src="strap-hook.webp" alt=""><i style="flex-grow:' + c[3] + '"></i><img class="k" src="strap-buckle.webp" alt=""><i style="flex-grow:' + (100 - c[3]) + '"></i><img class="h" src="strap-hook.webp" alt=""></div>';
+          lash.appendChild(el);
+          var inner = el.firstChild, hooks = inner.querySelectorAll('.h');
+          return { inner: inner, dir: c[1], delay: c[2], trail: c[1] > 0 ? hooks[0] : hooks[1], mirrored: c[1] > 0 };
         });
-        photo.appendChild(lash);
-        // Three ratchet clicks, one hard kick as it lets go, then it is pulled off the load.
+        document.body.appendChild(lash);
+        // Three ratchet clicks, a hard kick as it lets go, then it is dragged off the page.
         var click = function (dir) {
           var d = function (x) { return 'translateX(' + (x * dir) + 'px)'; };
           return [
             { transform: d(0), offset: 0 }, { transform: d(-4), offset: .06 }, { transform: d(0), offset: .12 },
             { transform: d(-4), offset: .20 }, { transform: d(0), offset: .26 }, { transform: d(-4), offset: .34 },
-            { transform: d(0), offset: .40 }, { transform: d(-10), offset: .46, easing: 'cubic-bezier(.6,0,.9,.5)' },
+            { transform: d(0), offset: .40 }, { transform: d(-12), offset: .46, easing: 'cubic-bezier(.6,0,.9,.5)' },
             { transform: d(dist), offset: 1 }
           ];
         };
         straps.forEach(function (st) {
-          st.el.animate(click(st.dir), { duration: 1300 * K, delay: st.delay * K, easing: 'linear', fill: 'both' });
+          var o = { duration: 1300 * K, delay: st.delay * K, easing: 'linear', fill: 'both' };
+          st.inner.animate(click(st.dir), o);
+          var base = st.mirrored ? 'scaleX(-1) ' : '';   // the trailing hook pops up off its corner as the strap lets go
+          st.trail.animate([{ transform: base, offset: 0 }, { transform: base, offset: .4 },
+            { transform: base + 'translateY(' + (-T * .45) + 'px) rotate(' + (st.mirrored ? 16 : -16) + 'deg)', offset: .48 }, { transform: base + 'translateY(' + (-T * .45) + 'px) rotate(' + (st.mirrored ? 16 : -16) + 'deg)', offset: 1 }], o);
         });
         // The load was held down; once the straps let go it springs back up.
         pic.animate([
@@ -983,7 +989,9 @@ body.driving footer { padding-bottom: 96px; }
         window.addEventListener('scroll', finish, { passive: true }); window.addEventListener('pointerdown', finish); window.addEventListener('keydown', finish);
         setTimeout(finish, 1700 * K);
       };
-      buckle.src = 'strap-buckle.webp';
+      ['strap-buckle.webp', 'strap-hook.webp', 'strap-tile.webp'].forEach(function (f) {
+        var im = new Image(); im.onload = function () { if (--need === 0) go(); }; im.onerror = finish; im.src = f;
+      });
       setTimeout(finish, 6000 * K);
     })();
     var zonesFor = function () {
