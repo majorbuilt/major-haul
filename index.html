@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Major Moves Trucking | Junk Removal &amp; Hauling in Nassau, Bahamas</title>
-<meta name="description" content="Need it gone? Furniture, appliances, yard waste, debris, pallets and car towing in Nassau, Bahamas. Call or WhatsApp (242) 437-7111.">
+<title>Major Moves Trucking | Junk Removal, Delivery &amp; Car Towing in Nassau</title>
+<meta name="description" content="Junk removal, furniture and pallet delivery, building materials and car towing in Nassau, Bahamas. Call or WhatsApp (242) 437-7111.">
 <meta name="keywords" content="junk removal Nassau, hauling services Bahamas, furniture removal Nassau, appliance removal Bahamas, car towing Nassau, pallet removal Nassau, Christmas clean out Nassau, Major Moves Trucking">
 <meta name="author" content="Major Moves Trucking">
 <meta name="robots" content="index, follow">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="Major Moves Trucking">
 <meta property="og:url" content="https://majorbuilt.github.io/major-haul/">
 <meta property="og:title" content="Need it gone? One call does it all | Major Moves Trucking">
-<meta property="og:description" content="Junk removal and hauling in Nassau, from $75. WhatsApp (242) 437-7111.">
+<meta property="og:description" content="Junk removal, delivery and car towing in Nassau, from $75. WhatsApp (242) 437-7111.">
 <meta property="og:image" content="https://majorbuilt.github.io/major-haul/share-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -235,6 +235,194 @@ footer a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px
   .dock .btn { min-height: 48px; }
   footer { padding-bottom: 104px; }
 }
+
+/* Photo tiles */
+.quick .chips { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.quick .chip.pick { position: relative; display: block; padding: 0; overflow: hidden; min-height: 0; background: var(--navy-2); border: 3px solid transparent; border-radius: 14px; color: #fff; }
+.quick .chip.pick::before { content: ""; position: absolute; z-index: 1; top: 7px; right: 7px; width: 18px; height: 18px; border-radius: 50%; border: 2px solid #fff; background: rgb(15 25 35 / .45); opacity: 1; }
+.quick .chip.pick img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; transition: transform .45s cubic-bezier(.23,1,.32,1); }
+.quick .chip.pick span { display: block; padding: 8px 4px; font-size: .86rem; white-space: nowrap; }
+.quick .chip.pick[aria-pressed="true"] { background: var(--orange); border-color: var(--orange); color: var(--navy); }
+.quick .chip.pick[aria-pressed="true"]::before { background: var(--orange); box-shadow: inset 0 0 0 3px #fff; }
+@media (hover: hover) { .quick .chip.pick:hover img { transform: scale(1.09); } }
+
+.open { display: inline-flex; align-items: center; gap: 7px; margin-right: 12px; font-weight: 700; color: #fff; }
+.open[hidden] { display: none; }
+.open::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #3ddc84; }
+.open.shut::before { background: var(--orange); }
+
+
+/* Photo groups */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.job { border: 0; min-width: 0; margin-bottom: 18px; background: var(--paper); border-radius: 14px; box-shadow: 0 0 0 2px transparent; transition: box-shadow .25s ease, opacity .6s ease, transform .7s cubic-bezier(.23,1,.32,1); }
+.job.has { box-shadow: 0 0 0 3px var(--orange); }
+.job .ph { position: relative; overflow: hidden; border-radius: 14px 14px 0 0; background: var(--navy); }
+.job .ph img { display: block; width: 100%; height: 230px; object-fit: cover; transition: transform .8s cubic-bezier(.23,1,.32,1); }
+.job .ph::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgb(8 13 18 / .86)); }
+.job h3 { position: absolute; z-index: 1; left: 18px; right: 18px; bottom: 12px; color: #fff; font-size: 1.35rem; }
+.job .count { position: absolute; z-index: 1; top: 12px; right: 12px; padding: 6px 12px; border-radius: 999px; background: var(--orange); color: var(--navy); font-size: .9rem; }
+.job .count:not([hidden]) { display: block; animation: pop .35s cubic-bezier(.34,1.5,.5,1); }
+.job .count[hidden] { display: none; }
+@keyframes pop { 40% { transform: scale(1.18); } }
+.job .chips { padding: 14px; gap: 8px; }
+.job .chip { min-height: 44px; padding: 8px 14px 8px 11px; font-size: .93rem; }
+@media (hover: hover) { .job:hover .ph img { transform: scale(1.05); } }
+.else { width: 100%; min-height: 52px; border: 2px dashed #8fb4cc; border-radius: 14px; background: transparent; color: var(--ink); font-family: inherit; font-size: 1rem; font-weight: 600; cursor: pointer; }
+@media (max-width: 860px) { .job .ph img { height: 180px; } .job h3 { font-size: 1.15rem; left: 14px; } .job .chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .job .chip { font-size: .86rem; line-height: 1.2; padding: 8px 8px 8px 10px; gap: 8px; text-align: left; } .job .chip::before { flex-shrink: 0; } }
+
+/* Overhead photo, steps and price rows */
+.rate { transition: background-color .25s ease; }
+@media (hover: hover) { .rate:not(.best):hover { background: var(--tint); } }
+.steps li { position: relative; border-top: 0; padding-top: 22px; }
+.steps li::before { content: ""; position: absolute; top: 0; left: 0; height: 5px; width: 100%; background: var(--orange); transform-origin: left; }
+.js .steps li::before { transform: scaleX(0); transition: transform .8s cubic-bezier(.23,1,.32,1); }
+.js .steps.go li::before { transform: none; }
+.js .steps.go li:nth-child(2)::before { transition-delay: .6s; }
+.js .steps.go li:nth-child(3)::before { transition-delay: 1.2s; }
+
+/* Reveal, buttons, questions, opening motion */
+.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .7s cubic-bezier(.23,1,.32,1), background-color .25s ease, box-shadow .25s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+.btn { transition: transform .18s cubic-bezier(.23,1,.32,1), box-shadow .18s ease, background-color .18s ease, color .18s ease; }
+.btn .ico { transition: transform .25s cubic-bezier(.34,1.6,.5,1); }
+@media (hover: hover) { .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 22px -12px rgb(5 12 20 / .6); } .btn:hover .ico { transform: rotate(-12deg) scale(1.15); } }
+.btn:active { transform: scale(.97); box-shadow: none; }
+.nav a { position: relative; padding-bottom: 4px; }
+.nav a::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: var(--orange); transform: scaleX(0); transform-origin: left; transition: transform .22s cubic-bezier(.23,1,.32,1); }
+.nav a:hover::after { transform: scaleX(1); }
+:root { interpolate-size: allow-keywords; }
+details::details-content { height: 0; overflow: clip; transition: height .28s cubic-bezier(.23,1,.32,1), content-visibility .28s allow-discrete; }
+details[open]::details-content { height: auto; }
+.hero-photo { overflow: hidden; }
+.hero-copy > * { animation: rise .7s cubic-bezier(.23,1,.32,1) both; }
+.hero-copy > :nth-child(2) { animation-delay: .08s; } .hero-copy > :nth-child(3) { animation-delay: .16s; } .hero-copy > :nth-child(4) { animation-delay: .24s; }
+.hero-photo img { animation: settle 1.6s cubic-bezier(.23,1,.32,1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(20px); } }
+@keyframes settle { from { transform: scale(1.12); } }
+@media (max-width: 860px) {
+  .hero-photo { order: -1; aspect-ratio: auto; height: 190px; }
+  .hero-photo img { object-position: 35% 40%; }
+  .hero-copy { padding-top: 20px; }
+  .quick { margin-top: 18px; }
+  .quick .chips { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .quick .chip.pick span { font-size: .74rem; padding: 6px 0; }
+  .quick .chip.pick::before { width: 14px; height: 14px; top: 5px; right: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+.ask { border: 0; min-width: 0; margin-bottom: 16px; }
+.ask[hidden], .est[hidden] { display: none; }
+.ask legend { font-weight: 700; font-size: .95rem; margin-bottom: 8px; }
+.seg { display: grid; gap: 6px; }
+.seg.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.seg.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.seg label { position: relative; display: grid; cursor: pointer; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg span { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; min-height: 46px; padding: 8px 4px; border: 2px solid var(--line); border-radius: var(--r); text-align: center; line-height: 1.2; transition: background-color .16s ease, border-color .16s ease, transform .14s ease; }
+.seg b { font-size: .84rem; font-weight: 600; }
+.seg i { font-style: normal; font-size: .8rem; color: var(--muted); }
+.seg label:active span { transform: scale(.97); }
+.seg input:checked + span { background: var(--orange); border-color: var(--orange); color: var(--navy); }
+.seg input:checked + span i { color: var(--navy); }
+.seg input:focus-visible + span { outline: 3px solid var(--navy); outline-offset: 2px; }
+.est { margin-bottom: 18px; padding: 16px 18px; border-radius: var(--r); background: var(--navy); color: #fff; }
+.est span { font-size: .85rem; color: var(--on-navy); }
+.est strong { display: block; font-family: "Archivo Black", sans-serif; font-weight: 400; font-size: 2.3rem; line-height: 1.15; color: var(--orange); font-variant-numeric: tabular-nums; }
+.est strong.bump { animation: pop .32s cubic-bezier(.34,1.5,.5,1); }
+.est p { font-size: .86rem; line-height: 1.45; color: var(--on-navy); }
+
+/* The owner's rig, driven by scrolling */
+.road { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; height: 64px; overflow-x: clip; overflow-y: visible; pointer-events: none; transition: transform .35s cubic-bezier(.23,1,.32,1), visibility .35s; border-top: 1px solid var(--line);
+  background: linear-gradient(90deg, #f2b56b 50%, transparent 50%) 0 calc(100% - 5px) / 44px 2px repeat-x, linear-gradient(to top, #35444f 13px, var(--tint) 13px); }
+.road[hidden] { display: none; }
+.road.away { transform: translateY(150%); visibility: hidden; }
+body.driving footer { padding-bottom: 96px; }
+@media (max-width: 760px) {
+  .road { height: 52px; bottom: calc(69px + env(safe-area-inset-bottom)); }
+    .dock { grid-template-columns: .75fr 2.25fr; }
+  .dock .btn { white-space: nowrap; padding-left: 10px; padding-right: 10px; }
+  body.driving footer { padding-bottom: 156px; }
+}
+@media (max-width: 480px) { .seg.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+
+.work { background: var(--navy); color: #fff; padding: 72px 0 80px; overflow: hidden; }
+.work h2 { color: #fff; }
+.work .lede { color: var(--on-navy); margin-bottom: 0; }
+#clipBtn { position: absolute; top: 10px; right: 10px; z-index: 1; min-width: 64px; min-height: 40px; border: 0; border-radius: 99px; background: rgba(10, 18, 25, .78); color: #fff; font: 600 .85rem "Work Sans", sans-serif; cursor: pointer; }
+@media (max-width: 760px) {
+      }
+
+/* The whole photo, always. Nothing is cropped off a load. */
+.hero-photo { overflow: visible; min-height: 0; display: grid; align-content: center; padding: 28px clamp(16px, 3vw, 44px) 28px 0; }
+.hero-photo img { position: static; inset: auto; width: 100%; height: auto; object-fit: initial; border-radius: var(--r); animation: none; }
+.job .ph { overflow: visible; background: transparent; border-radius: 14px 14px 0 0; padding-bottom: 0; }
+.job .ph img { height: auto; aspect-ratio: 4 / 3; border-radius: 14px 14px 0 0; }
+.job .ph::after { content: none; }
+.job h3 { position: static; display: block; padding: 12px 16px 2px; color: var(--navy); font-size: 1.3rem; }
+.job .count { top: 10px; right: 10px; }
+.quick .chip.pick img { aspect-ratio: 4 / 3; }
+
+.work .lede { margin-bottom: 30px; }
+.gal { display: grid; gap: 14px; }
+.gal .row { display: flex; gap: 14px; align-items: flex-start; padding-block: 2px; }
+.gal .row.extra { display: none; }
+.gal.all .row.extra { display: flex; }
+.gal .it { flex: var(--ar) 1 0; min-width: 0; margin: 0; }
+.gal .view { display: block; width: 100%; padding: 0; border: 0; background: #1b2a37; border-radius: var(--r); overflow: hidden; cursor: zoom-in; line-height: 0; }
+.gal .view img, .gal video { display: block; width: 100%; height: auto; transition: transform .5s cubic-bezier(.23,1,.32,1); }
+@media (hover: hover) { .gal .view:hover img { transform: scale(1.03); } }
+.gal .view:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.gal figcaption { padding: 10px 2px 4px; font-weight: 600; font-size: .95rem; line-height: 1.35; color: #fff; }
+.gal .vwrap { position: relative; border-radius: var(--r); overflow: hidden; background: #1b2a37; line-height: 0; }
+.morebtn { display: block; margin: 30px auto 0; min-height: 48px; padding: 0 28px; border-radius: 999px; border: 2px solid #ffffff55; background: transparent; color: #fff; font: 700 1rem "Work Sans", sans-serif; cursor: pointer; transition: background-color .16s ease, border-color .16s ease, color .16s ease, transform .14s ease; }
+.morebtn:active { transform: scale(.97); }
+@media (hover: hover) { .morebtn:hover { background: var(--orange); border-color: var(--orange); color: var(--navy); } }
+.morebtn:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+@media (max-width: 760px) {
+  .gal { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; align-items: start; }
+  .gal .row, .gal.all .row.extra { display: contents; }
+  .gal .row.extra { display: none; }
+  .gal.all .row.extra { display: contents; }
+  .gal .it.land { grid-column: 1 / -1; }
+  .gal figcaption { font-size: .88rem; }
+}
+.viewer { border: 0; padding: 0; background: transparent; color: #fff; max-width: none; max-height: none; width: 100%; height: 100%; overflow: hidden; }
+.viewer::backdrop { background: rgb(8 13 18 / .92); }
+.viewer[open] { display: grid; place-items: center; grid-template-rows: minmax(0, 1fr) auto; padding: 18px 18px 22px; }
+.viewer img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 10px; min-height: 0; align-self: center; }
+.viewer p { margin: 12px 56px 0; text-align: center; font-weight: 600; }
+.viewer .x { position: absolute; top: 12px; right: 12px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: #ffffff22; color: #fff; font: 400 2rem/1 "Work Sans", sans-serif; cursor: pointer; z-index: 2; }
+.viewer .nav { position: absolute; left: 0; right: 0; top: 50%; display: flex; justify-content: space-between; padding: 0 10px; pointer-events: none; }
+.viewer .nav button { pointer-events: auto; width: 48px; height: 48px; border-radius: 50%; border: 0; background: #ffffff22; color: #fff; font: 700 1.3rem/1 "Work Sans", sans-serif; cursor: pointer; }
+.viewer button:focus-visible { outline: 3px solid var(--orange); }
+
+/* Rigs: one side-on truck, same scale for every load */
+.rig { position: absolute; left: 0; bottom: 3px; height: 112px; will-change: transform; }
+.rig .body { display: block; height: 100%; width: auto; max-width: none; }
+.rig .rim { position: absolute; height: auto; max-width: none; will-change: transform; }
+@media (max-width: 860px) {
+  .hero-photo { order: -1; padding: 0; height: auto; aspect-ratio: auto; }
+  .hero-photo img { border-radius: 0; }
+}
+@media (max-width: 760px) { .rig { height: 70px; } }
+
+/* Ordering made obvious */
+.steps3 { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 26px 0 0; max-width: 820px; }
+.steps3 li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--paper); border-radius: var(--r); font-weight: 700; font-size: .96rem; line-height: 1.25; box-shadow: 0 10px 24px -18px rgb(15 25 35 / .5); }
+.steps3 b { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--navy); color: #fff; font: 400 1rem/1 "Archivo Black", sans-serif; }
+.job .hint { padding: 0 16px 6px; margin: 0; color: var(--muted); font-size: .92rem; }
+.picked li .rm { margin-left: auto; width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font: 400 1.5rem/1 "Work Sans", sans-serif; cursor: pointer; }
+.picked li .rm:hover { background: var(--tint); color: var(--ink); }
+.est.idle { background: var(--tint); color: var(--ink); }
+.est.idle span, .est.idle p { color: var(--muted); }
+.est.idle strong { font-size: 1.35rem; color: var(--ink); }
+#getquote { scroll-margin-top: 84px; }
+.dock a[href="#getquote"] svg { display: none; }
+@media (min-width: 861px) { .ticket { position: sticky; top: 92px; max-height: calc(100vh - 112px); overflow-y: auto; overscroll-behavior: contain; } }
+@media (max-width: 760px) { .steps3 { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 20px; } .steps3 li { padding: 9px 12px; font-size: .92rem; } .steps3 b { width: 28px; height: 28px; font-size: .9rem; } }
 </style>
 </head>
 <body>
@@ -245,7 +433,8 @@ footer a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px
     <a class="brand" href="#main"><b>Major</b> Moves <i>Trucking</i></a>
     <nav aria-label="Primary">
       <ul class="nav">
-        <li><a href="#services">What we haul</a></li>
+        <li><a href="#services">What I haul</a></li>
+        <li><a href="#work">My work</a></li>
         <li><a href="#pricing">Prices</a></li>
         <li><a href="#how">How it works</a></li>
         <li><a href="#faq">Questions</a></li>
@@ -262,77 +451,75 @@ footer a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px
 <div class="hero">
   <div class="hero-copy">
     <h1>Need it gone? <span>One call does it all.</span></h1>
-    <p class="sub">Junk removal, hauling and car towing in Nassau, from $75.</p>
+    <p class="sub">Junk removal, delivery and car towing in Nassau, from $75.</p>
     <div class="quick">
       <p id="quickLabel">What needs to go? Tap to start.</p>
-      <div class="chips" role="group" aria-labelledby="quickLabel"><button type="button" class="chip" aria-pressed="false" data-item="Sofa or chairs">Sofa</button><button type="button" class="chip" aria-pressed="false" data-item="Bed or mattress">Bed</button><button type="button" class="chip" aria-pressed="false" data-item="Fridge">Fridge</button><button type="button" class="chip" aria-pressed="false" data-item="Yard waste and branches">Yard waste</button><button type="button" class="chip" aria-pressed="false" data-item="Construction debris">Debris</button><button type="button" class="chip" aria-pressed="false" data-item="Car to tow">Car</button></div>
+      <div class="chips" role="group" aria-labelledby="quickLabel"><button type="button" class="chip pick" aria-pressed="false" data-item="Bed or mattress"><img src="pick-bed.jpg" width="360" height="270" alt=""><span>Bed</span></button><button type="button" class="chip pick" aria-pressed="false" data-item="Fridge"><img src="pick-fridge.jpg" width="360" height="270" alt=""><span>Fridge</span></button><button type="button" class="chip pick" aria-pressed="false" data-item="Yard waste and branches"><img src="pick-yard.jpg" width="360" height="270" alt=""><span>Yard waste</span></button><button type="button" class="chip pick" aria-pressed="false" data-item="Car to tow"><img src="pick-car.jpg" width="360" height="270" alt=""><span>Car tow</span></button></div>
       <a class="btn btn-lamp" id="heroSend" data-wa="Hi Major Moves Trucking! I'd like a free quote." href="https://wa.me/12424377111" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> <span id="heroText">Get my price on WhatsApp</span></a>
     </div>
-    <p class="assure">Free quote. Price confirmed before any work begins.</p>
+    <p class="assure"><span class="open" id="open" hidden></span>Free quote. Price confirmed before any work begins.</p>
   </div>
   <div class="hero-photo">
-    <img src="hero-furniture.jpg" width="780" height="930" fetchpriority="high" alt="Major Moves truck loaded with a refrigerator, bed frame and cabinet, strapped down">
+    <picture>
+      <source media="(max-width: 860px)" srcset="hero-rig-wide.jpg" width="1200" height="522">
+      <img src="hero-rig.jpg" width="1500" height="1125" fetchpriority="high" alt="The Major Moves pickup towing its trailer, with a wrapped pallet of boxes strapped on the back">
+    </picture>
   </div>
 </div>
 
 <section class="haul" id="services">
   <div class="wrap">
-    <h2>What's got to go?</h2>
-    <p class="lede">The full list of what we haul. Tap everything you want gone and the message writes itself.</p>
+    <h2>Build your order</h2>
+    <p class="lede">One truck, one driver: me. Tell me what needs moving and I will take care of it.</p>
+    <ol class="steps3" aria-label="How ordering works">
+      <li><b>1</b><span>Tap what needs moving</span></li>
+      <li><b>2</b><span>See your price</span></li>
+      <li><b>3</b><span>Send the order to me on WhatsApp</span></li>
+    </ol>
     <div class="builder">
       <div id="items">
-        <fieldset class="group">
-          <legend>Furniture</legend>
-          <div class="chips">
-            <button type="button" class="chip" aria-pressed="false">Sofa or chairs</button>
-            <button type="button" class="chip" aria-pressed="false">Bed or mattress</button>
-            <button type="button" class="chip" aria-pressed="false">Dresser or table</button>
-          </div>
+        <fieldset class="job reveal" data-rig="pallet">
+          <legend class="sr">Furniture and appliances</legend>
+          <div class="ph"><img src="group-home.jpg" width="900" height="675" loading="lazy" alt="Two large boxes and a chair strapped into the bed of the pickup"><h3 aria-hidden="true">Furniture and appliances</h3><p class="hint">Tap each one you need moved</p><b class="count" hidden></b></div>
+          <div class="chips"><button type="button" class="chip" aria-pressed="false">Sofa or chairs</button><button type="button" class="chip" aria-pressed="false">Bed or mattress</button><button type="button" class="chip" aria-pressed="false">Dresser or table</button><button type="button" class="chip" aria-pressed="false">Fridge</button><button type="button" class="chip" aria-pressed="false">Stove or oven</button><button type="button" class="chip" aria-pressed="false">Washer or dryer</button><button type="button" class="chip" aria-pressed="false">Moving help</button></div>
         </fieldset>
-        <fieldset class="group">
-          <legend>Appliances</legend>
-          <div class="chips">
-            <button type="button" class="chip" aria-pressed="false">Fridge</button>
-            <button type="button" class="chip" aria-pressed="false">Stove or oven</button>
-            <button type="button" class="chip" aria-pressed="false">Washer or dryer</button>
-          </div>
+        <fieldset class="job reveal" data-rig="branches">
+          <legend class="sr">Yard waste and debris</legend>
+          <div class="ph"><img src="group-yard.jpg" width="900" height="675" loading="lazy" alt="A trailer piled high with dried palm branches at the dump, the pickup beside it"><h3 aria-hidden="true">Yard waste and debris</h3><p class="hint">Tap each one you need moved</p><b class="count" hidden></b></div>
+          <div class="chips"><button type="button" class="chip" aria-pressed="false">Yard waste and branches</button><button type="button" class="chip" aria-pressed="false">Trash bags and clutter</button><button type="button" class="chip" aria-pressed="false">Construction debris</button></div>
         </fieldset>
-        <fieldset class="group">
-          <legend>Yard and house</legend>
-          <div class="chips">
-            <button type="button" class="chip" aria-pressed="false">Yard waste and branches</button>
-            <button type="button" class="chip" aria-pressed="false">Trash bags and clutter</button>
-          </div>
+        <fieldset class="job reveal" data-rig="hatch">
+          <legend class="sr">Car towing</legend>
+          <div class="ph"><img src="group-tow.jpg" width="900" height="675" loading="lazy" alt="A green SUV strapped to the flatbed trailer behind the pickup"><h3 aria-hidden="true">Car towing</h3><p class="hint">Tap if you have a car to tow</p><b class="count" hidden></b></div>
+          <div class="chips"><button type="button" class="chip" aria-pressed="false" data-tow>Car to tow</button></div>
         </fieldset>
-        <fieldset class="group">
-          <legend>Work and business</legend>
-          <div class="chips">
-            <button type="button" class="chip" aria-pressed="false">Construction debris</button>
-            <button type="button" class="chip" aria-pressed="false">Pallets</button>
-            <button type="button" class="chip" aria-pressed="false">Building materials</button>
-          </div>
+        <fieldset class="job reveal" data-rig="lumber">
+          <legend class="sr">Pickup and delivery</legend>
+          <div class="ph"><img src="group-delivery.jpg" width="900" height="675" loading="lazy" alt="A wrapped pallet of boxes strapped to the trailer outside a warehouse"><h3 aria-hidden="true">Pickup and delivery</h3><p class="hint">Tap each one you need moved</p><b class="count" hidden></b></div>
+          <div class="chips"><button type="button" class="chip" aria-pressed="false">Pallets or cargo</button><button type="button" class="chip" aria-pressed="false">Building materials</button><button type="button" class="chip" aria-pressed="false">Furniture delivery</button><button type="button" class="chip" aria-pressed="false">Food cart or equipment</button></div>
         </fieldset>
-        <fieldset class="group">
-          <legend>Also</legend>
-          <div class="chips">
-            <button type="button" class="chip" aria-pressed="false">Moving help</button>
-            <button type="button" class="chip" aria-pressed="false" data-tow>Car to tow</button>
-          </div>
-        </fieldset>
+        <button type="button" class="else" id="otherBtn">Something else? Tell me what it is</button>
       </div>
 
       <form class="ticket paper" id="getquote" novalidate>
-        <h3>Your haul list</h3>
-        <p class="empty" id="empty">Nothing picked yet. Tap an item, or just tell us below.</p>
+        <h3>Your order</h3>
+        <p class="empty" id="empty">Nothing added yet. Tap an item and it lands here, with your price.</p>
         <ul class="picked" id="picked" aria-live="polite"></ul>
         <p class="tow-note" id="towNote" hidden>Towing: the car must roll on all four wheels and shift into neutral.</p>
+        <fieldset class="ask" id="sizeAsk" hidden><legend>How much is there?</legend>
+          <div class="seg three"><label><input type="radio" name="size" value="run"><span><b>One item or one run</b><i>$75</i></span></label><label><input type="radio" name="size" value="truck"><span><b>Truck and trailer</b><i>from $150</i></span></label><label><input type="radio" name="size" value="unsure"><span><b>Not sure</b><i>I'll tell you</i></span></label></div>
+        </fieldset>
+        <div class="est idle" id="est" aria-live="polite"><span>Your estimate</span><strong id="estPrice">Pick an item</strong><p id="estWhy">Your price shows here as soon as you add something.</p></div>
+        <fieldset class="ask"><legend>When do you need it?</legend>
+          <div class="seg four"><label><input type="radio" name="when" value="Today"><span><b>Today</b></span></label><label><input type="radio" name="when" value="Tomorrow"><span><b>Tomorrow</b></span></label><label><input type="radio" name="when" value="This week"><span><b>This week</b></span></label><label><input type="radio" name="when" value="Later"><span><b>Later</b></span></label></div>
+        </fieldset>
         <div class="field"><label for="area">Where are you?</label><input id="area" type="text" placeholder="Area or street" autocomplete="street-address"></div>
         <div class="field"><label for="fname">Your name (optional)</label><input id="fname" type="text" autocomplete="name"></div>
         <div class="field"><label for="jobdesc">Anything else? (optional)</label><textarea id="jobdesc" placeholder="How many, how big, which day"></textarea></div>
         <p class="status" id="status" role="status"></p>
-        <button class="btn btn-lamp" type="submit"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Send list on WhatsApp</button>
+        <button class="btn btn-lamp" type="submit"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Send my order on WhatsApp</button>
         <button class="btn btn-line" type="button" id="emailBtn">Email it instead</button>
-        <p class="note">Add a photo in WhatsApp for a quicker price.</p>
+        <p class="note">Next: press send, add a photo, and I confirm your price and time.</p>
       </form>
     </div>
   </div>
@@ -341,9 +528,9 @@ footer a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px
 <section class="prices paper" id="pricing">
   <div class="wrap">
     <h2>Simple, flat rates</h2>
-    <p class="lede">Know what you will pay before we show up.</p>
+    <p class="lede">Know what you will pay before I show up.</p>
     <div class="board">
-      <div class="rate best">
+      <div class="rate best reveal">
         <p class="num">$150<small>starting price,<br>depends on the job</small></p>
         <div>
           <h3>Truck and Trailer, fully loaded</h3>
@@ -353,15 +540,15 @@ footer a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px
         </div>
         <a class="btn btn-lamp" href="#getquote" data-plan="Truck and Trailer starting at $150">Quote this</a>
       </div>
-      <div class="rate">
-        <p class="num">$85<small>local tow, flat rate</small></p>
+      <div class="rate reveal">
+        <p class="num">$95<small>local tow, flat rate</small></p>
         <div>
           <h3>Car towing</h3>
           <p>Sedans, compact cars, minivans and small SUVs. The vehicle must roll on all four wheels and shift into neutral. No immobile vehicles.</p>
         </div>
-        <a class="btn btn-line" href="#getquote" data-plan="Car towing at $85" data-pick-tow>Quote this</a>
+        <a class="btn btn-line" href="#getquote" data-plan="Car towing at $95" data-pick-tow>Quote this</a>
       </div>
-      <div class="rate">
+      <div class="rate reveal">
         <p class="num">$75<small>flat rate</small></p>
         <div>
           <h3>Single item / One run</h3>
@@ -375,31 +562,32 @@ footer a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px
   </div>
 </section>
 
-<section class="jobs">
+<section class="work" id="work">
   <div class="wrap">
-    <h2>Our truck, our jobs</h2>
-    <div class="shots">
-      <figure>
-        <img src="load-full.jpg" width="1400" height="1050" loading="lazy" alt="Truck towing a trailer piled with palm branches under a tarp">
-        <figcaption>A trailer load of palm branches, tarped and strapped.</figcaption>
-      </figure>
-      <figure>
-        <img src="load-tow.jpg" width="1100" height="825" loading="lazy" alt="Sedan strapped onto the flatbed trailer outside a pink house">
-        <figcaption>A sedan on the flatbed, ready to move.</figcaption>
-      </figure>
+    <h2>My truck, on the job</h2>
+    <p class="lede">Real loads I have carried around Nassau. Tap a photo to see it full size.</p>
+    <div class="gal" id="gal">
+<div class="row"><figure class="it port" style="--ar:0.75"><button type="button" class="view" data-big="v-boxstack.jpg" data-cap="A pickup packed with cartons"><img src="g-boxstack.jpg" width="600" height="800" loading="lazy" alt="Pickup with a tall stack of cartons strapped in the bed, in a narrow lane"></button><figcaption>A pickup packed with cartons</figcaption></figure><figure class="it land" style="--ar:1.3333"><button type="button" class="view" data-big="v-cartons.jpg" data-cap="Cartons to deliver"><img src="g-cartons.jpg" width="760" height="570" loading="lazy" alt="White pickup with cartons stacked high above the bed"></button><figcaption>Cartons to deliver</figcaption></figure><figure class="it port" style="--ar:0.75"><button type="button" class="view" data-big="v-furniture.jpg" data-cap="Fridge and bed frame, strapped down"><img src="g-furniture.jpg" width="600" height="800" loading="lazy" alt="Pickup carrying a fridge, a bed frame and a cabinet tied down with a red strap"></button><figcaption>Fridge and bed frame, strapped down</figcaption></figure></div>
+<div class="row"><figure class="it land" style="--ar:1.3333"><button type="button" class="view" data-big="v-carts.jpg" data-cap="Two golf carts on the trailer"><img src="g-carts.jpg" width="760" height="570" loading="lazy" alt="Two blue golf carts strapped on the flatbed trailer"></button><figcaption>Two golf carts on the trailer</figcaption></figure><figure class="it land" style="--ar:1.3333"><button type="button" class="view" data-big="v-corolla.jpg" data-cap="A sedan loaded for the tow"><img src="g-corolla.jpg" width="760" height="570" loading="lazy" alt="A dark sedan on the flatbed trailer behind the pickup"></button><figcaption>A sedan loaded for the tow</figcaption></figure><figure class="it port clipfig" style="--ar:.5625"><div class="vwrap"><video id="clip" muted loop playsinline preload="none" poster="delivery-poster.jpg" width="540" height="960" aria-label="Video of the truck and trailer loaded with mattresses and boxed furniture"><source src="delivery.mp4" type="video/mp4"></video><button type="button" id="clipBtn" aria-label="Play video">Play</button></div><figcaption>Mattresses and furniture, loaded up</figcaption></figure></div>
+<div class="row extra"><figure class="it port" style="--ar:0.75"><button type="button" class="view" data-big="v-hatch.jpg" data-cap="Hatchback on the flatbed"><img src="g-hatch.jpg" width="600" height="800" loading="lazy" alt="A silver hatchback strapped to the flatbed trailer"></button><figcaption>Hatchback on the flatbed</figcaption></figure><figure class="it land" style="--ar:1.3333"><button type="button" class="view" data-big="v-sedan.jpg" data-cap="Another tow, loaded and strapped"><img src="g-sedan.jpg" width="760" height="570" loading="lazy" alt="A dark sedan on the flatbed trailer in a car park"></button><figcaption>Another tow, loaded and strapped</figcaption></figure><figure class="it port" style="--ar:0.75"><button type="button" class="view" data-big="v-materials.jpg" data-cap="Blocks, cement and roofing"><img src="g-materials.jpg" width="600" height="800" loading="lazy" alt="Trailer loaded with concrete blocks, cement bags and pink roofing rolls"></button><figcaption>Blocks, cement and roofing</figcaption></figure></div>
+<div class="row extra"><figure class="it land" style="--ar:1.3333"><button type="button" class="view" data-big="v-foodcart.jpg" data-cap="A food cart on the trailer"><img src="g-foodcart.jpg" width="760" height="570" loading="lazy" alt="A green food cart strapped to the flatbed trailer"></button><figcaption>A food cart on the trailer</figcaption></figure><figure class="it land" style="--ar:1.3333"><button type="button" class="view" data-big="v-night.jpg" data-cap="Boxes loaded after dark"><img src="g-night.jpg" width="760" height="570" loading="lazy" alt="Pickup loaded with boxes at night"></button><figcaption>Boxes loaded after dark</figcaption></figure><figure class="it port" style="--ar:0.75"><button type="button" class="view" data-big="v-van.jpg" data-cap="A van at dusk"><img src="g-van.jpg" width="600" height="800" loading="lazy" alt="A white van strapped to the flatbed trailer at dusk"></button><figcaption>A van at dusk</figcaption></figure></div>
     </div>
+    <button type="button" class="morebtn" id="moreBtn" aria-expanded="false">See more jobs</button>
   </div>
 </section>
-
-<img class="truck" src="truck-aerial.jpg" width="1900" height="502" loading="lazy" alt="The white Major Moves pickup and flatbed trailer seen from above">
+<dialog class="viewer" id="viewer" aria-label="Job photo">
+    <button type="button" class="x" id="vClose" aria-label="Close photo">&times;</button>
+    <p id="vCap"></p>
+    <div class="nav"><button type="button" id="vPrev" aria-label="Previous photo">&larr;</button><button type="button" id="vNext" aria-label="Next photo">&rarr;</button></div>
+  </dialog>
 
 <section class="how paper" id="how">
   <div class="wrap">
     <h2>Gone in three moves</h2>
     <ol class="steps">
-      <li><h3>Send your list</h3><p>Pick your items above or message us. A photo helps.</p></li>
-      <li><h3>Get your price</h3><p>We confirm the price and a time that works for you.</p></li>
-      <li><h3>We haul it</h3><p>We show up, load it and take care of the rest.</p></li>
+      <li><h3>Send your order</h3><p>Pick your items above or message me. A photo helps.</p></li>
+      <li><h3>Get your price</h3><p>I confirm the price and a time that works for you.</p></li>
+      <li><h3>I haul it</h3><p>I show up, load it and take care of the rest.</p></li>
     </ol>
   </div>
 </section>
@@ -408,11 +596,12 @@ footer a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px
   <div class="wrap">
     <h2>Before you ask</h2>
     <div class="qa">
-      <details><summary>How much will my job cost?</summary><p>A single item or one run is a flat $75. Truck and trailer starts at $150 and depends on the job. A local car tow is $85. We confirm your price before any work begins.</p></details>
+      <details><summary>How much will my job cost?</summary><p>A single item or one run is a flat $75. Truck and trailer starts at $150 and depends on the job. A local car tow is $95. I confirm your price before any work begins.</p></details>
       <details><summary>What if I need more than one trip?</summary><p>Extra single runs start at $25 depending on distance. Additional truck and trailer runs start at $100.</p></details>
-      <details><summary>Can you tow a car that does not run?</summary><p>The car must roll on all four wheels and shift into neutral. We cannot take immobile vehicles.</p></details>
-      <details><summary>Can I hire just the trailer?</summary><p>Yes. Trailer only starts at $125 for building supplies, materials and bulk items. Tell us what you need.</p></details>
-      <details><summary>How soon can you come?</summary><p>Same-day availability is offered, and we typically reply on WhatsApp within 15 minutes.</p></details>
+      <details><summary>Can you tow a car that does not run?</summary><p>The car must roll on all four wheels and shift into neutral. I cannot take immobile vehicles.</p></details>
+      <details><summary>Can I hire just the trailer?</summary><p>Yes. Trailer only starts at $125 for building supplies, materials and bulk items. Tell me what you need.</p></details>
+      <details><summary>Do you pick up and deliver?</summary><p>Yes. I carry pallets, building materials and boxed furniture. Tell me where to collect it and where it goes.</p></details>
+      <details><summary>How soon can you come?</summary><p>I offer same-day service, and I typically reply on WhatsApp within 15 minutes.</p></details>
     </div>
   </div>
 </section>
@@ -420,10 +609,10 @@ footer a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px
 <div class="close">
   <div class="wrap">
     <h2>Send a photo. Get a price.</h2>
-    <p>Free quote, and we typically reply within 15 minutes on WhatsApp.</p>
+    <p>Free quote, and I typically reply within 15 minutes on WhatsApp.</p>
     <a class="phone" href="tel:+12424377111">(242) 437-7111</a>
     <div class="ctas">
-      <a class="btn" data-wa="Hi Major Moves Trucking! I'd like a free quote." href="https://wa.me/12424377111" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> WhatsApp us</a>
+      <a class="btn" data-wa="Hi Major Moves Trucking! I'd like a free quote." href="https://wa.me/12424377111" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> WhatsApp me</a>
     </div>
   </div>
 </div>
@@ -436,6 +625,8 @@ footer a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px
     <a href="https://www.facebook.com/profile.php?id=61572247295582" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> Facebook</a>
   </div>
 </footer>
+
+<div class="road" id="road" aria-hidden="true" hidden><div class="rig" id="rig"><img class="body" id="rigBody" alt="" src="rig-blocks.webp" width="992" height="228"></div></div>
 
 <div class="dock">
   <a class="btn btn-line" href="tel:+12424377111">Call</a>
@@ -461,9 +652,47 @@ footer a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px
     }
   } catch (e) { /* the line just stays hidden */ }
 
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Open or closed, by Nassau time (listed hours: 7am to 8pm daily).
+  try {
+    var hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Nassau', hour: '2-digit', hourCycle: 'h23' }).format(new Date()));
+    var openNow = hour >= 7 && hour < 20;
+    $('open').textContent = openNow ? 'Open now, until 8pm' : 'Opens 7am';
+    $('open').className = 'open' + (openNow ? '' : ' shut');
+    $('open').hidden = false;
+  } catch (e) { /* leave it hidden */ }
+
   var chips = all('#items .chip');
   var quick = all('.quick .chip');
   var plan = '';
+  var sizePicked = '';
+  var SIZES = { run: 'One item or one run', truck: 'Truck and trailer', unsure: 'Not sure' };
+  function radio(name) { var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ''; }
+
+  // Uses only the listed rates. The final price is always confirmed by the business.
+  function estimate() {
+    var items = chosen();
+    var car = items.indexOf('Car to tow') > -1;
+    var moving = items.indexOf('Moving help') > -1;
+    var cart = items.indexOf('Food cart or equipment') > -1;
+    var stuff = items.filter(function (i) { return i !== 'Car to tow' && i !== 'Moving help' && i !== 'Food cart or equipment'; });
+    var size = stuff.length || sizePicked ? (sizePicked || (stuff.length === 1 ? 'run' : stuff.length >= 3 ? 'truck' : 'unsure')) : '';
+    var total = 0, from = false, why = [], extra = [];
+    if (size === 'run') { total += 75; why.push('one item or one run $75'); extra.push('Extra trips from $25.'); }
+    if (size === 'truck') { total += 150; from = true; why.push('truck and trailer from $150'); extra.push('Extra runs from $100.'); }
+    if (size === 'unsure') { total += 75; from = true; why.push('hauling from $75, sized from your photo'); }
+    if (car) { total += 95; why.push('local car tow $95'); }
+    if (moving) extra.push('Moving help is priced with you.');
+    if (cart) extra.push('Carts and equipment are priced with you.');
+    if (!total && !moving && !cart) return null;
+    var line = why.join(' + ');
+    return {
+      size: size,
+      price: total ? (from ? 'from $' : '$') + total : "I'll price it",
+      why: (line ? line.charAt(0).toUpperCase() + line.slice(1) + '. ' : '') + extra.join(' ') + ' Final price confirmed before work begins.'
+    };
+  }
 
   function chosen() {
     return chips.filter(function (c) { return c.getAttribute('aria-pressed') === 'true'; }).map(function (c) { return c.textContent.trim(); });
@@ -473,27 +702,69 @@ footer a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px
     var items = chosen();
     var lines = ['Hi Major Moves Trucking! I would like a free quote.', ''];
     if (items.length) lines.push('To haul:', items.map(function (i) { return '- ' + i; }).join('\n'));
-    if (plan) lines.push('Rate I looked at: ' + plan);
+    var e = estimate();
+    if (e && e.size) lines.push('Size: ' + SIZES[e.size]);
+    if (radio('when')) lines.push('When: ' + radio('when'));
     if (val('area')) lines.push('Location: ' + val('area'));
     if (val('fname')) lines.push('Name: ' + val('fname'));
     if (val('jobdesc')) lines.push('Details: ' + val('jobdesc'));
+    if (e && e.price.indexOf('$') > -1) lines.push('Website estimate: ' + e.price + ' (to be confirmed)');
     return lines.join('\n');
+  }
+  // On a phone the bar at the bottom first leads to the order, then sends it once the order is on screen.
+  var orderInView = false;
+  function syncDock() {
+    var items = chosen(), e = estimate(), has = items.length || sizePicked, dw = $('dockWa');
+    var price = e && e.price.indexOf('$') > -1 ? ' \u00b7 ' + e.price : '';
+    if (has && !orderInView) {
+      $('dockText').textContent = 'Review order' + (items.length ? ' (' + items.length + ')' : '') + price;
+      dw.href = '#getquote'; dw.removeAttribute('target');
+    } else {
+      $('dockText').textContent = has ? 'Send my order' + price : 'WhatsApp';
+      dw.href = WA + encodeURIComponent(has ? message() : dw.getAttribute('data-wa')); dw.setAttribute('target', '_blank');
+    }
+  }
+  $('dockWa').addEventListener('click', function (ev) {
+    if ($('dockWa').getAttribute('href') === '#getquote') { ev.preventDefault(); $('getquote').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); }
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { orderInView = es[es.length - 1].intersectionRatio > .35; syncDock(); }, { threshold: [0, .35, .6] }).observe($('getquote'));
   }
   function render() {
     var items = chosen();
     $('picked').textContent = '';
     items.forEach(function (name) {
-      var li = document.createElement('li');
-      li.textContent = name;
+      var li = document.createElement('li'), t = document.createElement('span'), x = document.createElement('button');
+      t.textContent = name;
+      x.type = 'button'; x.className = 'rm'; x.textContent = '\u00d7'; x.setAttribute('aria-label', 'Remove ' + name);
+      x.addEventListener('click', function () { var c = chips.filter(function (k) { return k.textContent.trim() === name; })[0]; if (c) c.click(); });
+      li.appendChild(t); li.appendChild(x);
       $('picked').appendChild(li);
     });
+    all('.job').forEach(function (job) {
+      var n = job.querySelectorAll('.chip[aria-pressed="true"]').length;
+      var badge = job.querySelector('.count');
+      job.classList.toggle('has', n > 0);
+      badge.textContent = n + ' added';
+      badge.hidden = n === 0;
+    });
     quick.forEach(function (q) { q.setAttribute('aria-pressed', items.indexOf(q.getAttribute('data-item')) > -1); });
-    $('heroText').textContent = items.length ? 'Send my list (' + items.length + ') on WhatsApp' : 'Get my price on WhatsApp';
+    $('heroText').textContent = items.length ? 'Send my order (' + items.length + ') on WhatsApp' : 'Get my price on WhatsApp';
     $('heroSend').href = WA + encodeURIComponent(items.length ? message() : $('heroSend').getAttribute('data-wa'));
+    var e = estimate();
+    var shown = $('estPrice').textContent;
+    $('est').classList.toggle('idle', !e);
+    $('sizeAsk').hidden = !(e && e.size);
+    if (!e) { $('estPrice').textContent = 'Pick an item'; $('estWhy').textContent = 'Your price shows here as soon as you add something.'; }
+    if (e) {
+      $('estPrice').textContent = e.price;
+      $('estWhy').textContent = e.why;
+      if (shown !== e.price) { $('estPrice').classList.remove('bump'); void $('estPrice').offsetWidth; $('estPrice').classList.add('bump'); }
+    }
+    all('input[name="size"]').forEach(function (r) { r.checked = !!e && r.value === e.size; });
     $('empty').hidden = items.length > 0;
     $('towNote').hidden = !chips.some(function (c) { return c.hasAttribute('data-tow') && c.getAttribute('aria-pressed') === 'true'; });
-    $('dockText').textContent = items.length ? 'Send my list (' + items.length + ')' : 'WhatsApp';
-    $('dockWa').href = WA + encodeURIComponent(items.length ? message() : $('dockWa').getAttribute('data-wa'));
+    syncDock();
     $('status').textContent = '';
   }
 
@@ -511,19 +782,134 @@ footer a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px
       if (twin) twin.click();
     });
   });
+  $('otherBtn').addEventListener('click', function () { $('jobdesc').focus(); });
+
+  // Scroll effects are an extra: without them everything is simply visible.
+  if ('IntersectionObserver' in window && !calm) {
+    document.documentElement.classList.add('js');
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add(en.target.classList.contains('steps') ? 'go' : 'in');
+        seen.unobserve(en.target);
+      });
+    }, { threshold: .15 });
+    all('.reveal, .steps').forEach(function (el) { seen.observe(el); });
+  }
   ['area', 'fname', 'jobdesc'].forEach(function (id) { $(id).addEventListener('input', render); });
-  all('[data-plan]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      plan = a.getAttribute('data-plan');
-      if (a.hasAttribute('data-pick-tow')) document.querySelector('[data-tow]').setAttribute('aria-pressed', 'true');
+  all('[data-plan]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      var p = link.getAttribute('data-plan');
+      if (link.hasAttribute('data-pick-tow')) document.querySelector('[data-tow]').setAttribute('aria-pressed', 'true');
+      else sizePicked = p.indexOf('Truck') === 0 ? 'truck' : 'run';
       render();
-      $('status').className = 'status';
-      $('status').textContent = 'Added: ' + plan;
     });
   });
+  all('input[name="size"]').forEach(function (r) { r.addEventListener('change', function () { sizePicked = r.value; render(); }); });
+  all('input[name="when"]').forEach(function (r) { r.addEventListener('change', render); });
+
+  // Gallery: tap a photo to see it whole, step through with the arrows or keys.
+  var clip = $('clip'), clipBtn = $('clipBtn'), paused = calm;
+  var label = function () { clipBtn.textContent = clip.paused ? 'Play' : 'Pause'; clipBtn.setAttribute('aria-label', clipBtn.textContent + ' video'); };
+  var play = function () { var p = clip.play(); if (p) p.catch(function () {}); };
+  clip.addEventListener('play', label);
+  clip.addEventListener('pause', label);
+  clipBtn.addEventListener('click', function () { paused = !clip.paused; if (paused) clip.pause(); else play(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      if (es[es.length - 1].isIntersecting) { if (!paused) play(); } else clip.pause();
+    }, { threshold: .35 }).observe(clip);
+  }
+  var more = $('moreBtn'), gal = $('gal');
+  more.addEventListener('click', function () {
+    var open = gal.classList.toggle('all');
+    more.setAttribute('aria-expanded', open); more.textContent = open ? 'Show fewer' : 'See more jobs';
+  });
+  var viewer = $('viewer'), shots = all('.gal .view'), at = 0;
+  var vImg = new Image(); vImg.id = 'vImg';
+  var show = function (i) {
+    at = (i + shots.length) % shots.length;
+    if (!vImg.parentNode) viewer.insertBefore(vImg, $('vCap'));
+    vImg.src = shots[at].dataset.big; vImg.alt = shots[at].querySelector('img').alt; $('vCap').textContent = shots[at].dataset.cap;
+  };
+  shots.forEach(function (b, i) { b.addEventListener('click', function () {
+    show(i);
+    if (viewer.showModal) viewer.showModal(); else viewer.setAttribute('open', '');
+  }); });
+  $('vClose').addEventListener('click', function () { viewer.close(); });
+  $('vPrev').addEventListener('click', function () { show(at - 1); });
+  $('vNext').addEventListener('click', function () { show(at + 1); });
+  viewer.addEventListener('click', function (e) { if (e.target === viewer) viewer.close(); });
+  viewer.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') show(at - 1); else if (e.key === 'ArrowRight') show(at + 1); });
+
+  // The rig crosses the bottom of the screen as the page scrolls, changing load each pass.
+  if (!calm) {
+    var road = $('road'), rig = $('rig'), body = $('rigBody'), leg = -1, waiting = false, rims = [];
+    var legs = [{"n":"blocks","src":"rig-blocks.webp","w":992,"h":228,"rims":[["rim-blocks-0.webp",4.176,68.032,6.396],["rim-blocks-1.webp",33.544,68.294,6.336],["rim-blocks-2.webp",73.326,69.845,5.98],["rim-blocks-3.webp",80.367,69.994,5.946]]},{"n":"fridge","src":"rig-fridge.webp","w":468,"h":228,"rims":[["rim-fridge-0.webp",8.764,67.286,13.727],["rim-fridge-1.webp",71.052,67.562,13.7]]},{"n":"branches","src":"rig-branches.webp","w":992,"h":228,"rims":[["rim-branches-0.webp",4.17,67.977,6.408],["rim-branches-1.webp",33.569,68.329,6.328],["rim-branches-2.webp",73.341,69.853,5.978],["rim-branches-3.webp",80.381,69.973,5.951]]},{"n":"washers","src":"rig-washers.webp","w":468,"h":228,"rims":[["rim-washers-0.webp",8.829,67.772,13.597],["rim-washers-1.webp",71.286,68.011,13.481]]},{"n":"charger","src":"rig-charger.webp","w":992,"h":228,"rims":[["rim-charger-0.webp",4.232,68.212,6.304],["rim-charger-1.webp",33.602,68.458,6.248],["rim-charger-2.webp",73.296,70.465,5.788],["rim-charger-3.webp",80.245,70.245,5.888]]},{"n":"stove","src":"rig-stove.webp","w":468,"h":228,"rims":[["rim-stove-0.webp",8.863,67.766,13.6],["rim-stove-1.webp",71.25,67.89,13.54]]},{"n":"carts","src":"rig-carts.webp","w":992,"h":228,"rims":[["rim-carts-0.webp",4.186,68.125,6.374],["rim-carts-1.webp",33.579,68.458,6.298],["rim-carts-2.webp",73.352,69.864,5.976],["rim-carts-3.webp",80.393,70.005,5.943]]},{"n":"pallet","src":"rig-pallet.webp","w":468,"h":228,"rims":[["rim-pallet-0.webp",8.825,67.667,13.649],["rim-pallet-1.webp",71.239,67.906,13.532]]},{"n":"hatch","src":"rig-hatch.webp","w":992,"h":228,"rims":[["rim-hatch-0.webp",4.206,67.862,6.384],["rim-hatch-1.webp",33.543,68.228,6.3],["rim-hatch-2.webp",73.132,69.809,5.988],["rim-hatch-3.webp",80.131,69.902,5.967]]},{"n":"plants","src":"rig-plants.webp","w":468,"h":228,"rims":[["rim-plants-0.webp",8.871,67.906,13.532],["rim-plants-1.webp",71.211,68.1,13.438]]},{"n":"lumber","src":"rig-lumber.webp","w":992,"h":228,"rims":[["rim-lumber-0.webp",4.195,68.025,6.347],["rim-lumber-1.webp",33.592,68.349,6.273],["rim-lumber-2.webp",73.362,69.886,5.87],["rim-lumber-3.webp",80.393,69.936,5.858]]},{"n":"cart","src":"rig-cart.webp","w":992,"h":228,"rims":[["rim-cart-0.webp",4.172,67.928,6.369],["rim-cart-1.webp",33.505,68.154,6.317],["rim-cart-2.webp",73.138,69.597,5.987],["rim-cart-3.webp",80.14,69.688,5.966]]}];
+    legs.forEach(function (l) { new Image().src = l.src; l.rims.forEach(function (r) { new Image().src = r[0]; }); });
+    var fit = function (l) {
+      rims.forEach(function (r) { r.remove(); });
+      rims = l.rims.map(function (r) {
+        var im = new Image(); im.className = 'rim'; im.alt = ''; im.src = r[0];
+        im.style.cssText = 'left:' + r[1] + '%;top:' + r[2] + '%;width:' + r[3] + '%';
+        rig.appendChild(im); return im;
+      });
+    };
+    // Each stretch of the page has its own truck, carrying what that part of the page shows. The truck drives
+    // across once while you scroll through that stretch, so one is always gone before the next arrives.
+    var byName = {};
+    legs.forEach(function (l, i) { byName[l.n] = i; });
+    var zonesFor = function () {
+      var vh = window.innerHeight, sy = window.scrollY, segs = [];
+      var add = function (el, names, chunky) {
+        if (!el) return;
+        var r = el.getBoundingClientRect(), top = r.top + sy, h = r.height;
+        var n = chunky ? Math.max(1, Math.round(h / (1.5 * vh))) : 1;
+        for (var i = 0; i < n; i++) segs.push({ lo: top + h * i / n, hi: top + h * (i + 1) / n, leg: byName[names[i % names.length]] });
+      };
+      var jobs = all('.job');
+      if (jobs.length) segs.push({ lo: 0, hi: jobs[0].getBoundingClientRect().top + sy, leg: byName.blocks });
+      jobs.forEach(function (j) { add(j, [j.getAttribute('data-rig')]); });
+      add($('pricing'), ['washers']);
+      add($('work'), ['fridge', 'carts', 'charger'], true);
+      add($('how'), ['plants']);
+      add($('faq'), ['cart']);
+      var top = Math.max(1, document.documentElement.scrollHeight - vh);
+      return segs.map(function (g, i) {
+        var from = i ? (segs[i - 1].hi + g.lo) / 2 - vh / 2 : 0;
+        var to = i < segs.length - 1 ? (g.hi + segs[i + 1].lo) / 2 - vh / 2 : top;
+        return { s: from, e: Math.max(to, from + 1), leg: g.leg };
+      });
+    };
+    var drive = function () {
+      waiting = false;
+      var y = window.scrollY, zones = zonesFor(), z = zones[0];
+      zones.forEach(function (k) { if (y >= k.s) z = k; });
+      var t = Math.min(1, Math.max(0, (y - z.s) / (z.e - z.s))), n = z.leg;
+      if (n !== leg) { leg = n; body.width = legs[n].w; body.height = legs[n].h; body.src = legs[n].src; fit(legs[n]); }
+      road.classList.toggle('away', y < 90);
+      var w = rig.offsetWidth, W = road.clientWidth;
+      var x = W - t * (W + w);
+      rig.style.transform = 'translate3d(' + Math.round(x) + 'px,' + (Math.sin(x / 26) * .6).toFixed(2) + 'px,0)';
+      // Driving left: every wheel turns anticlockwise by the distance travelled over its own radius.
+      rims.forEach(function (r) { r.style.transform = 'rotate(' + (x / (r.offsetWidth * .5)).toFixed(3) + 'rad)'; });
+      road.style.backgroundPositionX = Math.round(-y * .5) + 'px, 0';
+    };
+    var ask = function () { if (!waiting) { waiting = true; requestAnimationFrame(drive); } };
+    road.classList.add('away');
+    road.hidden = false;
+    document.body.classList.add('driving');
+    body.addEventListener('load', ask);
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask);
+    // Out of the way while someone is typing.
+    document.addEventListener('focusin', function (e) { if (e.target.matches('input[type="text"], textarea')) road.hidden = true; });
+    document.addEventListener('focusout', function () { road.hidden = false; ask(); });
+    ask();
+  }
 
   function ready() {
-    var ok = chosen().length || val('jobdesc') || plan;
+    var ok = chosen().length || val('jobdesc') || sizePicked;
     $('status').className = 'status' + (ok ? '' : ' bad');
     if (!ok) $('status').textContent = 'Tap at least one item, or describe the job under "Anything else?".';
     return ok;
