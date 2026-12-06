@@ -444,7 +444,7 @@ body.driving footer { padding-bottom: 96px; }
 /* Opening: the hero photo comes strapped down, then the ratchets let go */
 .lash { position: fixed; inset: 0; z-index: 120; overflow: hidden; pointer-events: none; }
 .lash .sx { position: absolute; left: 50%; top: 50%; }
-.lash .sx > div { display: flex; align-items: center; width: 100%; height: 100%; filter: drop-shadow(0 4px 5px rgba(0,0,0,.45)); will-change: transform; }
+.lash .sx > div { display: flex; align-items: center; width: 100%; height: 100%; filter: drop-shadow(0 0 1px rgba(0,0,0,.75)) drop-shadow(0 4px 5px rgba(0,0,0,.45)); will-change: transform; }
 .lash .sx img { flex: none; width: auto; max-width: none; display: block; }
 .lash .sx .h { height: calc(var(--T) * 1.4347); }
 .lash .sx .m { transform: scaleX(-1); }
@@ -952,7 +952,15 @@ body.driving footer { padding-bottom: 96px; }
         if (done) return;
         var vw = window.innerWidth, vh = window.innerHeight;
         var T = Math.max(34, Math.min(56, Math.min(vw, vh) * .12)), D = Math.hypot(vw, vh), ang = Math.atan2(vh, vw) * 180 / Math.PI;
-        var L = D - 1.8 * T, dist = L + 4 * T;
+        // The straps run between the two hooks, and each hook sits fully on screen with its corner tight against the edges.
+        // The hook centres decide the angle, so on a tall phone the straps steepen to still reach the corners.
+        var HH = T * 1.4347, m = 2, ra = Math.atan2(vh, vw), L = D;
+        for (var it = 0; it < 6; it++) {
+          var ex = m + HH / 2 * Math.sin(ra), ey = m + HH / 2 * Math.cos(ra), dx = vw - 2 * ex, dy = vh - 2 * ey;
+          ra = Math.atan2(dy, dx); L = Math.hypot(dx, dy);
+        }
+        ang = ra * 180 / Math.PI;
+        var dist = L + 4 * T;
         lash = document.createElement('div'); lash.className = 'lash'; lash.setAttribute('aria-hidden', 'true'); lash.style.setProperty('--T', T + 'px');
         // two straps cross corner to corner, a hook at each end, a ratchet on each a little off centre so they do not collide
         var straps = [[ang, 1, 0, 34], [-ang, -1, 240, 66]].map(function (c) {
