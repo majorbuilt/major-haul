@@ -423,6 +423,32 @@ body.driving footer { padding-bottom: 96px; }
 .dock a[href="#getquote"] svg { display: none; }
 @media (min-width: 861px) { .ticket { position: sticky; top: 92px; max-height: calc(100vh - 112px); overflow-y: auto; overscroll-behavior: contain; } }
 @media (max-width: 760px) { .steps3 { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 20px; } .steps3 li { padding: 9px 12px; font-size: .92rem; } .steps3 b { width: 28px; height: 28px; font-size: .9rem; } }
+
+/* Meet the driver */
+.driver { background: var(--tint); padding: 88px 0; }
+.driver .wrap { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.driver figure { max-width: 440px; width: 100%; justify-self: center; }
+.driver figure img { display: block; width: 100%; height: auto; border-radius: var(--r); background: var(--navy-2); }
+.driver figcaption { color: var(--muted); font-size: .92rem; margin-top: 10px; }
+.driver .kick { color: var(--accent); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .85rem; margin-bottom: 10px; }
+.driver .lede { max-width: 52ch; }
+.pledge { list-style: none; margin: 26px 0 30px; display: grid; gap: 14px; max-width: 52ch; }
+.pledge li { padding-left: 18px; border-left: 4px solid var(--orange); color: var(--muted); line-height: 1.45; }
+.pledge b { display: block; color: var(--ink); font-size: 1.05rem; }
+@media (max-width: 760px) {
+  .driver { padding: 56px 0; }
+  .driver .wrap { grid-template-columns: minmax(0, 1fr); }
+  .driver .btn { width: 100%; }
+}
+
+/* Opening: the truck crosses the hero once and pulls the dusty film off the page */
+.hero { position: relative; overflow: hidden; }
+.hero-copy { position: relative; z-index: 2; }
+.film { position: absolute; inset: 0; z-index: 1; pointer-events: none; will-change: clip-path;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .8 0 0 0 0 .86 0 0 0 0 .92 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(100deg, #223446, #17283a 60%, #1c2f42); }
+.opener { z-index: 3; pointer-events: none; }
 </style>
 </head>
 <body>
@@ -580,6 +606,26 @@ body.driving footer { padding-bottom: 96px; }
     <p id="vCap"></p>
     <div class="nav"><button type="button" id="vPrev" aria-label="Previous photo">&larr;</button><button type="button" id="vNext" aria-label="Next photo">&rarr;</button></div>
   </dialog>
+
+<section class="driver" id="driver">
+  <div class="wrap">
+    <figure>
+      <img src="driver.jpg" width="900" height="1200" loading="lazy" alt="Me standing on a heap of palm branches in the back of my white pickup, work gloves on">
+      <figcaption>A day's palm clearing, loaded and ready to haul.</figcaption>
+    </figure>
+    <div class="meet">
+      <p class="kick">Meet the driver</p>
+      <h2>One truck. One driver. Me.</h2>
+      <p class="lede">When you message, I am the one who answers. When I pull up, I am the one who loads it, straps it down and drives it away. No crew to send and no middleman.</p>
+      <ul class="pledge">
+        <li><b>I answer every message myself.</b> Usually the same day.</li>
+        <li><b>I load, tie down and haul.</b> Junk, deliveries and car towing.</li>
+        <li><b>You know the price first.</b> Confirmed before any work begins.</li>
+      </ul>
+      <a class="btn btn-lamp" data-wa="Hi Major Moves Trucking! I'd like to book you for a job." href="https://wa.me/12424377111" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> <span>Message me on WhatsApp</span></a>
+    </div>
+  </div>
+</section>
 
 <section class="how paper" id="how">
   <div class="wrap">
@@ -859,6 +905,54 @@ body.driving footer { padding-bottom: 96px; }
     // across once while you scroll through that stretch, so one is always gone before the next arrives.
     var byName = {};
     legs.forEach(function (l, i) { byName[l.n] = i; });
+    // Opening: the debris truck crosses the hero once. The dusty film it pulls off is what reveals the page.
+    (function () {
+      var hero = document.querySelector('.hero');
+      if (!hero || window.scrollY > 40 || location.hash) return;
+      try { if (sessionStorage.getItem('swept')) return; sessionStorage.setItem('swept', '1'); } catch (e) {}
+      var l = legs[byName.branches];
+      var film = document.createElement('div'); film.className = 'film'; film.setAttribute('aria-hidden', 'true');
+      var truck = document.createElement('div'); truck.className = 'rig opener'; truck.setAttribute('aria-hidden', 'true');
+      var img = new Image(); img.className = 'body'; img.alt = ''; img.width = l.w; img.height = l.h;
+      truck.appendChild(img);
+      var wheels = l.rims.map(function (r) {
+        var im = new Image(); im.className = 'rim'; im.alt = ''; im.src = r[0];
+        im.style.cssText = 'left:' + r[1] + '%;top:' + r[2] + '%;width:' + r[3] + '%';
+        truck.appendChild(im); return im;
+      });
+      var done = false, raf = 0;
+      var finish = function () {
+        if (done) return; done = true; cancelAnimationFrame(raf);
+        film.remove(); truck.remove();
+        window.removeEventListener('scroll', finish); window.removeEventListener('pointerdown', finish); window.removeEventListener('keydown', finish);
+      };
+      img.onerror = finish;
+      img.onload = function () {
+        if (done) return;
+        hero.insertBefore(film, hero.firstChild); hero.appendChild(truck);
+        var W = hero.clientWidth, w = truck.offsetWidth, h = truck.offsetHeight, H = hero.clientHeight;
+        // On a phone the hero is tall, so the truck drives along the bottom of the photo where it is seen at once.
+        var ph = document.querySelector('.hero-photo').getBoundingClientRect(), hb = hero.getBoundingClientRect();
+        var lane = W <= 860 ? ph.bottom - hb.top : H;
+        truck.style.bottom = 'auto'; truck.style.top = Math.round(lane - h + 3) + 'px';
+        var D = W <= 860 ? 1500 : 1900, t0 = performance.now();
+        var step = function (now) {
+          var p = Math.min(1, (now - t0) / D);
+          var e = .5 * p + .5 * p * p * (3 - 2 * p);
+          var x = W - e * (W + w);
+          var edge = x + w * .97;
+          truck.style.transform = 'translate3d(' + Math.round(x) + 'px,' + (Math.sin(x / 26) * .6).toFixed(2) + 'px,0)';
+          wheels.forEach(function (r) { r.style.transform = 'rotate(' + (x / (r.offsetWidth * .5)).toFixed(3) + 'rad)'; });
+          film.style.clipPath = 'polygon(0 0,' + Math.max(0, edge + 22).toFixed(0) + 'px 0,' + Math.max(0, edge).toFixed(0) + 'px 100%,0 100%)';
+          if (p < 1) raf = requestAnimationFrame(step); else finish();
+        };
+        film.style.clipPath = 'polygon(0 0,' + (W + 22) + 'px 0,' + W + 'px 100%,0 100%)';
+        raf = requestAnimationFrame(step);
+        window.addEventListener('scroll', finish, { passive: true }); window.addEventListener('pointerdown', finish); window.addEventListener('keydown', finish);
+      };
+      img.src = l.src;
+      setTimeout(finish, 4500);
+    })();
     var zonesFor = function () {
       var vh = window.innerHeight, sy = window.scrollY, segs = [];
       var add = function (el, names, chunky) {
@@ -872,6 +966,7 @@ body.driving footer { padding-bottom: 96px; }
       jobs.forEach(function (j) { add(j, [j.getAttribute('data-rig')]); });
       add($('pricing'), ['washers']);
       add($('work'), ['fridge', 'carts', 'charger'], true);
+      add($('driver'), ['branches']);
       add($('how'), ['plants']);
       add($('faq'), ['cart']);
       var top = Math.max(1, document.documentElement.scrollHeight - vh);
