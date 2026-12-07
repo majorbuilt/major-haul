@@ -198,16 +198,27 @@ header { position: sticky; top: 0; z-index: 20; background: var(--navy); color: 
 .err { font-size: .9rem; font-weight: 600; color: #a3101c; }
 .err[hidden], .mapbox[hidden], .mapacts .btn[hidden] { display: none; }
 .field input[aria-invalid="true"] { border: 2px solid #a3101c; }
-.pinbtn { justify-self: start; }
+/* The pin button is a slice of the Nassau map, so people see what it does before reading it. */
+.ticket .pinbtn { position: relative; flex-direction: column; justify-content: center; gap: 4px; height: 108px; margin-top: 10px; padding: 0; overflow: hidden; border: 3px solid #000; color: var(--navy);
+  background: url(https://tile.openstreetmap.org/13/2334/3507.png) calc(50% - 256px) -90px no-repeat, url(https://tile.openstreetmap.org/13/2335/3507.png) 50% -90px no-repeat, url(https://tile.openstreetmap.org/13/2336/3507.png) calc(50% + 256px) -90px no-repeat, #aad3df; }
+.pinbtn .pindot { flex: none; margin-bottom: 6px; }
+.pinbtn .pindot b { font-size: .7rem; }
+.pinbtn .pinchip { padding: 6px 16px; border: 2px solid #000; border-radius: 99px; background: #fff; }
+.pinbtn small { position: absolute; right: 0; bottom: 0; padding: 0 5px; background: rgb(255 255 255 / .85); font-size: .65rem; font-weight: 500; }
+.ticket .pinbtn[data-state="done"] .pinchip { background: var(--navy); color: #fff; }
+.pinbtn.hop .pindot { animation: pinhop .7s cubic-bezier(.3,.7,.4,1) 3; }
+@keyframes pinhop { 0%, 100% { translate: 0 0; } 40% { translate: 0 -9px; } 70% { translate: 0 1px; } }
+@media (prefers-reduced-motion: reduce) { .pinbtn.hop .pindot { animation: none; } }
+@media (hover: hover) { .ticket .pinbtn:hover .pinchip { background: var(--tint); } .ticket .pinbtn[data-state="done"]:hover .pinchip { background: var(--navy-2); } }
 .mapbox { display: grid; gap: 8px; margin-bottom: 16px; }
 .mapbox .ask { margin-bottom: 0; }
 .seg.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .map { position: relative; z-index: 0; isolation: isolate; height: min(300px, 46vh); border: 1px solid #7f93a4; border-radius: var(--r); background: var(--tint); }
 .mapacts { display: flex; flex-wrap: wrap; gap: 8px; }
-.mapacts .btn, .pinbtn { width: auto; min-height: 46px; padding: 10px 16px; font-size: .95rem; }
+.mapacts .btn { width: auto; min-height: 46px; padding: 10px 16px; font-size: .95rem; }
 .mapacts .btn { flex: 1 1 128px; margin: 0; }
-.pindot { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--orange); border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.45); }
-.pindot b { transform: rotate(45deg); color: var(--navy); font-size: .8rem; }
+.pindot { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #D62B20; border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.45); }
+.pindot b { transform: rotate(45deg); color: #fff; font-size: .8rem; }
 .pindot.drop { background: var(--navy); } .pindot.drop b { color: #fff; }
 .ticket .btn { width: 100%; }
 .ticket .btn-line { color: var(--ink); margin-top: 10px; }
@@ -632,7 +643,7 @@ body.driving footer { padding-bottom: 96px; }
         <ul class="picked" id="picked" aria-live="polite"></ul>
         <p class="tow-note" id="towNote" hidden>Towing: the car must roll on all four wheels and shift into neutral.</p>
         <fieldset class="ask" id="sizeAsk" hidden><legend>How much is there?</legend>
-          <div class="seg three"><label><input type="radio" name="size" value="run"><span><b>One truck bed load</b><i>$75</i></span></label><label><input type="radio" name="size" value="truck"><span><b>Truck and trailer</b><i>$150</i></span></label><label><input type="radio" name="size" value="unsure"><span><b>Not sure</b><i>I'll tell you</i></span></label></div>
+          <div class="seg three"><label><input type="radio" name="size" value="run"><span><b>One truck bed load</b><i>$75</i></span></label><label><input type="radio" name="size" value="truck"><span><b>Truck and trailer</b><i>$135</i></span></label><label><input type="radio" name="size" value="unsure"><span><b>Not sure</b><i>I'll tell you</i></span></label></div>
         </fieldset>
         <div class="est idle" id="est" aria-live="polite"><span>Your estimate</span><strong id="estPrice">Pick an item</strong><p id="estWhy">Your price shows here as soon as you add something.</p></div>
         <fieldset class="ask"><legend>When do you need it?</legend>
@@ -641,7 +652,7 @@ body.driving footer { padding-bottom: 96px; }
         <div class="field"><label for="area">Where are you?</label><input id="area" type="text" placeholder="Street and a landmark" autocomplete="street-address" aria-required="true" aria-describedby="areaHelp areaErr">
           <p class="err" id="areaErr" role="alert" hidden>Type a street and landmark, or drop a pin, so I know where to come.</p>
           <p class="help" id="areaHelp">Long street? Add a landmark, or drop a pin.</p>
-          <button class="btn btn-line pinbtn" type="button" id="pinOpen" aria-expanded="false" aria-controls="mapbox">Drop a pin on the map</button></div>
+          <button class="btn pinbtn" type="button" id="pinOpen" aria-expanded="false" aria-controls="mapbox"><span class="pindot" aria-hidden="true"><b>●</b></span><span class="pinchip" id="pinLabel">Drop a pin on the map</span><small aria-hidden="true">© OpenStreetMap</small></button></div>
         <div class="mapbox" id="mapbox" hidden>
           <fieldset class="ask"><legend class="sr">Which pin are you placing?</legend>
             <div class="seg two"><label><input type="radio" name="pin" value="pickup" checked><span><b id="pinPickupText">Pickup spot</b></span></label><label><input type="radio" name="pin" value="drop"><span><b id="pinDropText">Drop-off (optional)</b></span></label></div>
@@ -668,14 +679,14 @@ body.driving footer { padding-bottom: 96px; }
     <p class="lede">Know what you will pay before I show up.</p>
     <div class="board">
       <div class="rate best reveal">
-        <p class="num">$150<small>starting price,<br>depends on the job</small></p>
+        <p class="num">$135<small>starting price,<br>depends on the job</small></p>
         <div>
           <h3>Truck and Trailer, fully loaded</h3>
           <p>Full home or property cleanouts, large construction debris, multiple appliances and furniture.</p>
-          <p><b>Best deal, most popular. Only $75 more than a truck bed load for double the capacity.</b></p>
+          <p><b>Best deal, most popular. Only $60 more than a truck bed load for double the capacity.</b></p>
           <p>Additional runs from $100. Just need the trailer? From $125 for building supplies, materials and bulk items.</p>
         </div>
-        <a class="btn btn-lamp" href="#getquote" data-plan="Truck and Trailer starting at $150">Quote this</a>
+        <a class="btn btn-lamp" href="#getquote" data-plan="Truck and Trailer starting at $135">Quote this</a>
       </div>
       <div class="rate reveal">
         <p class="num">$95<small>local tow, flat rate</small></p>
@@ -761,7 +772,7 @@ body.driving footer { padding-bottom: 96px; }
   <div class="wrap">
     <h2>Before you ask</h2>
     <div class="qa">
-      <details><summary>How much will my job cost?</summary><p>One truck bed load is $75, whether that is one item or several that fit. Truck and trailer starts at $150 and depends on the job. A local car tow is $95. I confirm your price before any work begins.</p></details>
+      <details><summary>How much will my job cost?</summary><p>One truck bed load is $75, whether that is one item or several that fit. Truck and trailer starts at $135 and depends on the job. A local car tow is $95. I confirm your price before any work begins.</p></details>
       <details><summary>What if I need more than one trip?</summary><p>Extra truck bed runs start at $25 depending on distance. Additional truck and trailer runs start at $100.</p></details>
       <details><summary>Can you tow a car that does not run?</summary><p>The car must roll on all four wheels and shift into neutral. I cannot take immobile vehicles.</p></details>
       <details><summary>Can I hire just the trailer?</summary><p>Yes. Trailer only starts at $125 for building supplies, materials and bulk items. Tell me what you need.</p></details>
@@ -857,14 +868,14 @@ body.driving footer { padding-bottom: 96px; }
     var tight = function (x) { return x > 0 && x - 6 * (Math.ceil(x / 6) - 1) > 4; };
     var full = tight(clean) || tight(rough), over = loads > 3 || (loads === 3 && full);   // over: more than truck and trailer holds
     var total = 0, plus = false, why = [], extra = [], trips = 75 + 25 * (loads - 1);
-    var bed = '$' + trips + (full ? '+' : ''), rig = '$150' + (over ? '+' : '');
+    var bed = '$' + trips + (full ? '+' : ''), rig = '$135' + (over ? '+' : '');
     if (size === 'run') {
       total += trips; plus = full;
       why.push(loads === 1 ? 'one truck bed trip, pickup to drop-off, no truck to rent' : loads + ' truck bed trips: $75 for the first, each extra trip from only $25');
       if (full) extra.push('That bed is getting full, so more things may add a little.');
       if (loads > 1 && !taken) extra.push('Rather do it in one go? Truck and trailer ' + rig + '.');
     }
-    if (size === 'truck') { total += 150; plus = over; why.push('truck and trailer, double the room'); if (over) extra.push('Extra runs from $100.'); }
+    if (size === 'truck') { total += 135; plus = over; why.push('truck and trailer, double the room'); if (over) extra.push('Extra runs from $100.'); }
     if (size === 'unsure') { total += trips; plus = true; why.push('hauling from $' + trips + ', sized from your photo'); }
     if (size && clean && rough) extra.push('Debris rides apart from your appliances and furniture, so nothing gets scratched.');
     if (tree && size === 'truck') extra.push('Your tree rides in the load.');
@@ -878,7 +889,7 @@ body.driving footer { padding-bottom: 96px; }
       size: size,
       loads: size ? loads : 1,
       bed: size ? bed : '$75',
-      rig: size ? rig : '$150',
+      rig: size ? rig : '$135',
       price: total ? '$' + total + (plus ? '+' : '') : "I'll price it",
       why: (line ? line.charAt(0).toUpperCase() + line.slice(1) + '. ' : '') + (extra.length ? extra.join(' ') + ' ' : '') + 'Final price confirmed before work begins.'
     };
@@ -961,7 +972,7 @@ body.driving footer { padding-bottom: 96px; }
     var bedChoice = document.querySelector('input[name="size"][value="run"] + span'), n = (e && e.loads) || 1;
     bedChoice.firstElementChild.textContent = n > 1 ? n + ' truck bed trips' : 'One truck bed load';
     bedChoice.lastElementChild.textContent = (e && e.bed) || '$75';
-    document.querySelector('input[name="size"][value="truck"] + span').lastElementChild.textContent = (e && e.rig) || '$150';
+    document.querySelector('input[name="size"][value="truck"] + span').lastElementChild.textContent = (e && e.rig) || '$135';
     $('empty').hidden = items.length > 0;
     $('towNote').hidden = !chips.some(function (c) { return c.hasAttribute('data-tow') && c.getAttribute('aria-pressed') === 'true'; });
     syncDock();
@@ -1543,9 +1554,14 @@ body.driving footer { padding-bottom: 96px; }
     var open = $('mapbox').hidden;
     $('mapbox').hidden = !open;
     $('pinOpen').setAttribute('aria-expanded', String(open));
-    $('pinOpen').textContent = open ? 'Close the map' : pins.pickup ? 'Pin added. Change it' : 'Drop a pin on the map';
+    $('pinOpen').setAttribute('data-state', open ? 'open' : pins.pickup ? 'done' : '');
+    $('pinLabel').textContent = open ? 'Close the map' : pins.pickup ? 'Pin added \u2713 Tap to change' : 'Drop a pin on the map';
     if (open) { startMap(); if (map) map.invalidateSize(); }
   });
+  // The pin hops a few times the first time it scrolls into view, so it gets noticed.
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (seen, io) {
+    if (seen[0].isIntersecting) { $('pinOpen').classList.add('hop'); io.disconnect(); }
+  }, { threshold: 1 }).observe($('pinOpen'));
   all('input[name="pin"]').forEach(function (r) { r.addEventListener('change', function () { if (map) pinText(); }); });
   $('pinClear').addEventListener('click', function () { setPin(which(), null); });
   $('useLoc').addEventListener('click', function () {
