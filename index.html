@@ -38,7 +38,7 @@
   "email": "majormovestrucking242@gmail.com",
   "address": {"@type": "PostalAddress", "addressLocality": "Nassau", "addressCountry": "BS"},
   "geo": {"@type": "GeoCoordinates", "latitude": "25.0480", "longitude": "-77.3554"},
-  "openingHours": "Mo-Su 07:00-20:00",
+  "openingHours": "Mo-Su 08:00-20:00",
   "priceRange": "$75-$200",
   "image": "https://majorbuilt.github.io/major-haul/share-card.jpg",
   "sameAs": ["https://www.facebook.com/profile.php?id=61572247295582"]
@@ -793,11 +793,11 @@ body.driving footer { padding-bottom: 96px; }
 
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Open or closed, by Nassau time (listed hours: 7am to 8pm daily).
+  // Open or closed, by Nassau time (listed hours: 8am to 8pm daily).
   try {
     var hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Nassau', hour: '2-digit', hourCycle: 'h23' }).format(new Date()));
-    var openNow = hour >= 7 && hour < 20;
-    $('open').textContent = openNow ? 'Open now, until 8pm' : 'Opens 7am';
+    var openNow = hour >= 8 && hour < 20;
+    $('open').textContent = openNow ? 'Open now, until 8pm' : 'Opens 8am';
     $('open').className = 'open' + (openNow ? '' : ' shut');
     $('open').hidden = false;
   } catch (e) { /* leave it hidden */ }
