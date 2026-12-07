@@ -632,7 +632,7 @@ body.driving footer { padding-bottom: 96px; }
         <ul class="picked" id="picked" aria-live="polite"></ul>
         <p class="tow-note" id="towNote" hidden>Towing: the car must roll on all four wheels and shift into neutral.</p>
         <fieldset class="ask" id="sizeAsk" hidden><legend>How much is there?</legend>
-          <div class="seg three"><label><input type="radio" name="size" value="run"><span><b>One item or one run</b><i>$75</i></span></label><label><input type="radio" name="size" value="truck"><span><b>Truck and trailer</b><i>from $150</i></span></label><label><input type="radio" name="size" value="unsure"><span><b>Not sure</b><i>I'll tell you</i></span></label></div>
+          <div class="seg three"><label><input type="radio" name="size" value="run"><span><b>One truck bed load</b><i>$75</i></span></label><label><input type="radio" name="size" value="truck"><span><b>Truck and trailer</b><i>$150</i></span></label><label><input type="radio" name="size" value="unsure"><span><b>Not sure</b><i>I'll tell you</i></span></label></div>
         </fieldset>
         <div class="est idle" id="est" aria-live="polite"><span>Your estimate</span><strong id="estPrice">Pick an item</strong><p id="estWhy">Your price shows here as soon as you add something.</p></div>
         <fieldset class="ask"><legend>When do you need it?</legend>
@@ -672,7 +672,7 @@ body.driving footer { padding-bottom: 96px; }
         <div>
           <h3>Truck and Trailer, fully loaded</h3>
           <p>Full home or property cleanouts, large construction debris, multiple appliances and furniture.</p>
-          <p><b>Best deal, most popular. Only $75 more than a single run for double the capacity.</b></p>
+          <p><b>Best deal, most popular. Only $75 more than a truck bed load for double the capacity.</b></p>
           <p>Additional runs from $100. Just need the trailer? From $125 for building supplies, materials and bulk items.</p>
         </div>
         <a class="btn btn-lamp" href="#getquote" data-plan="Truck and Trailer starting at $150">Quote this</a>
@@ -686,13 +686,13 @@ body.driving footer { padding-bottom: 96px; }
         <a class="btn btn-line" href="#getquote" data-plan="Car towing at $95" data-pick-tow>Quote this</a>
       </div>
       <div class="rate reveal">
-        <p class="num">$75<small>flat rate</small></p>
+        <p class="num">$75<small>one truck bed trip</small></p>
         <div>
-          <h3>Single item / One run</h3>
-          <p>One item or one truckload run, pickup to drop-off: a sofa, chair or dresser, a single appliance, a mattress or box spring.</p>
+          <h3>One truck bed load</h3>
+          <p>Whatever reasonably fits in my truck bed, one item or several, pickup to drop-off: a couch, a mattress, or a fridge, stove and washer if they stack well. Appliances and furniture never share the bed with debris.</p>
           <p>Extra trips from $25 depending on distance.</p>
         </div>
-        <a class="btn btn-line" href="#getquote" data-plan="Single item / One run at $75">Quote this</a>
+        <a class="btn btn-line" href="#getquote" data-plan="One truck bed load at $75">Quote this</a>
       </div>
       <div class="rate reveal">
         <p class="num">$50<small>holiday special,<br>starting price</small></p>
@@ -761,8 +761,8 @@ body.driving footer { padding-bottom: 96px; }
   <div class="wrap">
     <h2>Before you ask</h2>
     <div class="qa">
-      <details><summary>How much will my job cost?</summary><p>A single item or one run is a flat $75. Truck and trailer starts at $150 and depends on the job. A local car tow is $95. I confirm your price before any work begins.</p></details>
-      <details><summary>What if I need more than one trip?</summary><p>Extra single runs start at $25 depending on distance. Additional truck and trailer runs start at $100.</p></details>
+      <details><summary>How much will my job cost?</summary><p>One truck bed load is $75, whether that is one item or several that fit. Truck and trailer starts at $150 and depends on the job. A local car tow is $95. I confirm your price before any work begins.</p></details>
+      <details><summary>What if I need more than one trip?</summary><p>Extra truck bed runs start at $25 depending on distance. Additional truck and trailer runs start at $100.</p></details>
       <details><summary>Can you tow a car that does not run?</summary><p>The car must roll on all four wheels and shift into neutral. I cannot take immobile vehicles.</p></details>
       <details><summary>Can I hire just the trailer?</summary><p>Yes. Trailer only starts at $125 for building supplies, materials and bulk items. Tell me what you need.</p></details>
       <details><summary>Do you pick up and deliver?</summary><p>Yes. I carry pallets, building materials and boxed furniture. Tell me where to collect it and where it goes.</p></details>
@@ -833,10 +833,14 @@ body.driving footer { padding-bottom: 96px; }
   var quick = all('.quick .chip');
   var plan = '';
   var sizePicked = '';
-  var SIZES = { run: 'One item or one run', truck: 'Truck and trailer', unsure: 'Not sure' };
+  var SIZES = { run: 'One truck bed load', truck: 'Truck and trailer', unsure: 'Not sure' };
   function radio(name) { var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ''; }
 
   // Uses only the listed rates. The final price is always confirmed by the business.
+  // Room each thing takes in the truck bed (a full bed is 6). Debris and building materials never share a bed
+  // with appliances or furniture, so each kind is counted in its own loads.
+  var SPACE = { 'Sofa or chairs': 2, 'Bed or mattress': 2, 'Dresser or table': 1.5, 'Fridge': 2, 'Stove or oven': 1.5, 'Washer or dryer': 2, 'Furniture delivery': 1.5, 'Pallets or cargo': 2, 'Yard waste and branches': 2, 'Trash bags and clutter': 1.5, 'Construction debris': 2, 'Building materials': 2 };
+  var ROUGH = { 'Yard waste and branches': 1, 'Trash bags and clutter': 1, 'Construction debris': 1, 'Building materials': 1 };
   function estimate() {
     var items = chosen();
     var car = items.indexOf('Car to tow') > -1;
@@ -844,13 +848,27 @@ body.driving footer { padding-bottom: 96px; }
     var cart = items.indexOf('Food cart or equipment') > -1;
     var tree = items.indexOf('Christmas tree pickup') > -1;
     var stuff = items.filter(function (i) { return i !== 'Car to tow' && i !== 'Moving help' && i !== 'Food cart or equipment' && i !== 'Christmas tree pickup'; });
-    var size = stuff.length || (sizePicked && !tree) ? (sizePicked || (stuff.length === 1 ? 'run' : stuff.length >= 3 ? 'truck' : 'unsure')) : '';
-    var total = 0, from = false, why = [], extra = [];
-    if (size === 'run') { total += 75; why.push('one item or one run $75'); extra.push('Extra trips from $25.'); }
-    if (size === 'truck') { total += 150; from = true; why.push('truck and trailer from $150'); extra.push('Extra runs from $100.'); }
-    if (size === 'unsure') { total += 75; from = true; why.push('hauling from $75, sized from your photo'); }
+    var clean = 0, rough = 0;
+    stuff.forEach(function (i) { if (ROUGH[i]) rough += SPACE[i]; else clean += SPACE[i] || 1.5; });
+    var loads = Math.max(1, Math.ceil(clean / 6) + Math.ceil(rough / 6));
+    var taken = car || cart;   // the trailer is already carrying a vehicle
+    var size = stuff.length || (sizePicked && !tree) ? (sizePicked || (loads >= 3 && !taken ? 'truck' : 'run')) : '';
+    // A clean price while it comfortably fits; the plus appears only once the last trip is getting full.
+    var tight = function (x) { return x > 0 && x - 6 * (Math.ceil(x / 6) - 1) > 4; };
+    var full = tight(clean) || tight(rough), over = loads > 3 || (loads === 3 && full);   // over: more than truck and trailer holds
+    var total = 0, plus = false, why = [], extra = [], trips = 75 + 25 * (loads - 1);
+    var bed = '$' + trips + (full ? '+' : ''), rig = '$150' + (over ? '+' : '');
+    if (size === 'run') {
+      total += trips; plus = full;
+      why.push(loads === 1 ? 'one truck bed trip, pickup to drop-off, no truck to rent' : loads + ' truck bed trips: $75 for the first, each extra trip from only $25');
+      if (full) extra.push('That bed is getting full, so more things may add a little.');
+      if (loads > 1 && !taken) extra.push('Rather do it in one go? Truck and trailer ' + rig + '.');
+    }
+    if (size === 'truck') { total += 150; plus = over; why.push('truck and trailer, double the room'); if (over) extra.push('Extra runs from $100.'); }
+    if (size === 'unsure') { total += trips; plus = true; why.push('hauling from $' + trips + ', sized from your photo'); }
+    if (size && clean && rough) extra.push('Debris rides apart from your appliances and furniture, so nothing gets scratched.');
     if (tree && size === 'truck') extra.push('Your tree rides in the load.');
-    else if (tree) { total += 50; from = true; why.push('Christmas tree pickup from $50, holiday special'); }
+    else if (tree) { total += 50; why.push('Christmas tree pickup $50, holiday special'); }
     if (car) { total += 95; why.push('local car tow $95'); }
     if (moving) extra.push('Moving help is priced with you.');
     if (cart) extra.push('Carts and equipment are priced with you.');
@@ -858,7 +876,10 @@ body.driving footer { padding-bottom: 96px; }
     var line = why.join(' + ');
     return {
       size: size,
-      price: total ? (from ? 'from $' : '$') + total : "I'll price it",
+      loads: size ? loads : 1,
+      bed: size ? bed : '$75',
+      rig: size ? rig : '$150',
+      price: total ? '$' + total + (plus ? '+' : '') : "I'll price it",
       why: (line ? line.charAt(0).toUpperCase() + line.slice(1) + '. ' : '') + (extra.length ? extra.join(' ') + ' ' : '') + 'Final price confirmed before work begins.'
     };
   }
@@ -873,7 +894,7 @@ body.driving footer { padding-bottom: 96px; }
     var items = chosen(), e = estimate(), name = val('fname');
     var hello = 'Good day! ' + (name ? 'My name is ' + name + ', and ' : '') + 'I\u2019d appreciate your help';
     var lines = items.length ? [hello + ' hauling these, please:', items.map(function (i) { return '- ' + i; }).join('\n'), ''] : [hello + ' with a job, please.', ''];
-    if (e && e.size) lines.push('Load: ' + SIZES[e.size]);
+    if (e && e.size) lines.push('Load: ' + (e.size === 'run' && e.loads > 1 ? e.loads + ' truck bed trips' : SIZES[e.size]));
     if (radio('when')) lines.push('When: ' + radio('when'));
     if (val('area')) lines.push('Pickup: ' + val('area'));
     if (pins.pickup) lines.push('Map: https://maps.google.com/?q=' + spot(pins.pickup));
@@ -937,6 +958,10 @@ body.driving footer { padding-bottom: 96px; }
       if (shown !== e.price) { $('estPrice').classList.remove('bump'); void $('estPrice').offsetWidth; $('estPrice').classList.add('bump'); }
     }
     all('input[name="size"]').forEach(function (r) { r.checked = !!e && r.value === e.size; });
+    var bedChoice = document.querySelector('input[name="size"][value="run"] + span'), n = (e && e.loads) || 1;
+    bedChoice.firstElementChild.textContent = n > 1 ? n + ' truck bed trips' : 'One truck bed load';
+    bedChoice.lastElementChild.textContent = (e && e.bed) || '$75';
+    document.querySelector('input[name="size"][value="truck"] + span').lastElementChild.textContent = (e && e.rig) || '$150';
     $('empty').hidden = items.length > 0;
     $('towNote').hidden = !chips.some(function (c) { return c.hasAttribute('data-tow') && c.getAttribute('aria-pressed') === 'true'; });
     syncDock();
@@ -1172,8 +1197,8 @@ body.driving footer { padding-bottom: 96px; }
         'Construction debris': ['debris'], 'Car to tow': ['car'], 'Pallets or cargo': ['pallet'], 'Building materials': ['lumber'],
         'Furniture delivery': ['wrapped'], 'Food cart or equipment': ['foodcart'], 'Christmas tree pickup': ['tree']
       };
-      // How much of the bed each thing takes up (the bed holds 3). Long loads and vehicles only ride the trailer.
-      var PTS = { sofa: 2, armchair: 1, mattress: 2, dresser: 1.5, table: 1.5, fridge: 2, stove: 1.5, washer: 2, boxes: 1, dolly: 1, wrapped: 1.5, pallet: 2, palms: 2, bags: 1.5, debris: 2, lumber: 2, tree: 3 };
+      // How much of the bed each thing takes up (the bed holds 6). Long loads and vehicles only ride the trailer.
+      var PTS = { sofa: 2, armchair: 1, mattress: 2, dresser: 1.5, table: 1.5, fridge: 2, stove: 1.5, washer: 2, boxes: 1, dolly: 0, wrapped: 1.5, pallet: 2, palms: 2, bags: 1.5, debris: 2, lumber: 2, tree: 3 };
       var VEH = { car: 1, foodcart: 1 }, PREF_DECK = { pallet: 1, lumber: 1 }, FRAME = 1150;   // a vehicle rides the trailer on its own
       var BED = { x: 288, w: 182, y: 128 }, DECK = { x: 84, w: 420, y: 164 };   // in truck pixels (the truck is 992 wide, 228 tall)
       var bay = document.createElement('div'); bay.className = 'bay'; bay.hidden = true;
@@ -1326,16 +1351,23 @@ body.driving footer { padding-bottom: 96px; }
 
       var layout = function () {
         unit();
-        var bedUsed = 0, bedPts = 0, over = false, rows = { bed: [], deck: [] }, later = [];
+        var bedPts = 0, over = false, rows = { bed: [], deck: [] }, later = [];
         var veh = entries.filter(function (en) { return en.w && !en.gone && VEH[en.key]; })[0];
-        entries.forEach(function (en) {
-          if (!en.w || en.gone) return;
-          if (VEH[en.key]) { if (en === veh) { rows.deck.push(en); over = true; } else later.push(en); return; }
-          var pts = PTS[en.key] || 1;
-          var fits = bedUsed + en.w <= BED.w && bedPts + pts <= 3 && !(attached && !veh && PREF_DECK[en.key]);
-          if (fits) { rows.bed.push(en); bedUsed += en.w + 4; bedPts += pts; }
-          else if (veh) later.push(en);          // the trailer is taken by the vehicle, so the rest waits for a second trip
-          else { rows.deck.push(en); over = true; }
+        var things = entries.filter(function (en) { return en.w && !en.gone; });
+        things.forEach(function (en) {
+          if (VEH[en.key]) { if (en === veh) { rows.deck.push(en); over = true; } else later.push(en); }
+        });
+        things = things.filter(function (en) { return !VEH[en.key]; });
+        // Appliances and furniture never lie with debris: the bed takes one kind, the trailer (or a second trip) the other.
+        var ROUGH_ART = { palms: 1, bags: 1, debris: 1, lumber: 1, blocks: 1, tree: 1 }, room = { clean: 0, rough: 0 };
+        things.forEach(function (en) { room[ROUGH_ART[en.key] ? 'rough' : 'clean'] += en.key in PTS ? PTS[en.key] : 1; });
+        var trailer = wantTrailer && !veh, mixed = room.clean > 0 && room.rough > 0;
+        var bedRough = !things.some(function (en) { return !ROUGH_ART[en.key]; }) || (trailer && mixed && room.clean > 6 && room.rough <= 6);
+        things.forEach(function (en) {
+          var pts = en.key in PTS ? PTS[en.key] : 1, same = !!ROUGH_ART[en.key] === bedRough;
+          if (same && bedPts + pts <= 6 && !(trailer && !mixed && PREF_DECK[en.key])) { rows.bed.push(en); bedPts += pts; }
+          else if (trailer && !(mixed && same)) { rows.deck.push(en); over = true; }
+          else later.push(en);
         });
         later.forEach(function (en) { if (en.el.parentNode) en.el.remove(); en.zone = null; en.el.classList.add('snap'); });
         tripTag.hidden = !later.length;
