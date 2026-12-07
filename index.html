@@ -194,6 +194,21 @@ header { position: sticky; top: 0; z-index: 20; background: var(--navy); color: 
 .status { font-weight: 600; font-size: .94rem; margin-bottom: 10px; }
 .status:empty { display: none; }
 .status.bad { color: #a3101c; }
+.help { font-size: .86rem; color: var(--muted); }
+.err { font-size: .9rem; font-weight: 600; color: #a3101c; }
+.err[hidden], .mapbox[hidden], .mapacts .btn[hidden] { display: none; }
+.field input[aria-invalid="true"] { border: 2px solid #a3101c; }
+.pinbtn { justify-self: start; }
+.mapbox { display: grid; gap: 8px; margin-bottom: 16px; }
+.mapbox .ask { margin-bottom: 0; }
+.seg.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.map { position: relative; z-index: 0; isolation: isolate; height: min(300px, 46vh); border: 1px solid #7f93a4; border-radius: var(--r); background: var(--tint); }
+.mapacts { display: flex; flex-wrap: wrap; gap: 8px; }
+.mapacts .btn, .pinbtn { width: auto; min-height: 46px; padding: 10px 16px; font-size: .95rem; }
+.mapacts .btn { flex: 1 1 128px; margin: 0; }
+.pindot { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--orange); border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.45); }
+.pindot b { transform: rotate(45deg); color: var(--navy); font-size: .8rem; }
+.pindot.drop { background: var(--navy); } .pindot.drop b { color: #fff; }
 .ticket .btn { width: 100%; }
 .ticket .btn-line { color: var(--ink); margin-top: 10px; }
 .ticket .btn-line:hover { background: var(--tint); }
@@ -623,8 +638,20 @@ body.driving footer { padding-bottom: 96px; }
         <fieldset class="ask"><legend>When do you need it?</legend>
           <div class="seg four"><label><input type="radio" name="when" value="Today"><span><b>Today</b></span></label><label><input type="radio" name="when" value="Tomorrow"><span><b>Tomorrow</b></span></label><label><input type="radio" name="when" value="This week"><span><b>This week</b></span></label><label><input type="radio" name="when" value="Later"><span><b>Later</b></span></label></div>
         </fieldset>
-        <div class="field"><label for="area">Where are you?</label><input id="area" type="text" placeholder="Area or street" autocomplete="street-address"></div>
-        <div class="field"><label for="fname">Your name (optional)</label><input id="fname" type="text" autocomplete="name"></div>
+        <div class="field"><label for="area">Where are you?</label><input id="area" type="text" placeholder="Street and a landmark" autocomplete="street-address" aria-required="true" aria-describedby="areaHelp areaErr">
+          <p class="err" id="areaErr" role="alert" hidden>Type a street and landmark, or drop a pin, so I know where to come.</p>
+          <p class="help" id="areaHelp">Long street? Add a landmark, or drop a pin.</p>
+          <button class="btn btn-line pinbtn" type="button" id="pinOpen" aria-expanded="false" aria-controls="mapbox">Drop a pin on the map</button></div>
+        <div class="mapbox" id="mapbox" hidden>
+          <fieldset class="ask"><legend class="sr">Which pin are you placing?</legend>
+            <div class="seg two"><label><input type="radio" name="pin" value="pickup" checked><span><b id="pinPickupText">Pickup spot</b></span></label><label><input type="radio" name="pin" value="drop"><span><b id="pinDropText">Drop-off (optional)</b></span></label></div>
+          </fieldset>
+          <div class="map" id="map"></div>
+          <p class="help" id="mapHint" role="status">Loading the map…</p>
+          <div class="mapacts"><button class="btn btn-line" type="button" id="useLoc">Use my location</button><button class="btn btn-line" type="button" id="pinClear" hidden>Remove pin</button></div>
+        </div>
+        <div class="field"><label for="fname">Your name</label><input id="fname" type="text" autocomplete="name" aria-required="true" aria-describedby="fnameErr">
+          <p class="err" id="fnameErr" role="alert" hidden>Add your name so I know who I'm coming to see.</p></div>
         <div class="field"><label for="jobdesc">Anything else? (optional)</label><textarea id="jobdesc" placeholder="How many, how big, which day"></textarea></div>
         <p class="status" id="status" role="status"></p>
         <button class="btn btn-lamp" type="submit"><svg class="ico waico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Send my order on WhatsApp</button>
@@ -840,18 +867,23 @@ body.driving footer { padding-bottom: 96px; }
     return chips.filter(function (c) { return c.getAttribute('aria-pressed') === 'true'; }).map(function (c) { return c.textContent.trim(); });
   }
   function val(id) { return $(id).value.trim(); }
+  var pins = { pickup: null, drop: null };
+  function spot(p) { return p.lat.toFixed(5) + ',' + p.lng.toFixed(5); }
   function message() {
-    var items = chosen();
-    var lines = ['Hi Major Moves Trucking! I would like a free quote.', ''];
-    if (items.length) lines.push('To haul:', items.map(function (i) { return '- ' + i; }).join('\n'));
-    var e = estimate();
-    if (e && e.size) lines.push('Size: ' + SIZES[e.size]);
+    var items = chosen(), e = estimate(), name = val('fname');
+    var hello = 'Good day! ' + (name ? 'My name is ' + name + ', and ' : '') + 'I\u2019d appreciate your help';
+    var lines = items.length ? [hello + ' hauling these, please:', items.map(function (i) { return '- ' + i; }).join('\n'), ''] : [hello + ' with a job, please.', ''];
+    if (e && e.size) lines.push('Load: ' + SIZES[e.size]);
     if (radio('when')) lines.push('When: ' + radio('when'));
-    if (val('area')) lines.push('Location: ' + val('area'));
-    if (val('fname')) lines.push('Name: ' + val('fname'));
+    if (val('area')) lines.push('Pickup: ' + val('area'));
+    if (pins.pickup) lines.push('Map: https://maps.google.com/?q=' + spot(pins.pickup));
+    if (pins.drop) lines.push(pins.pickup
+      ? 'Trip to drop-off: https://www.google.com/maps/dir/?api=1&origin=' + spot(pins.pickup) + '&destination=' + spot(pins.drop)
+      : 'Drop-off: https://maps.google.com/?q=' + spot(pins.drop));
     if (val('jobdesc')) lines.push('Details: ' + val('jobdesc'));
-    if (e && e.price.indexOf('$') > -1) lines.push('Website estimate: ' + e.price + ' (to be confirmed)');
-    return lines.join('\n');
+    var priced = e && e.price.indexOf('$') > -1;
+    lines.push('', (priced ? 'The website estimate was ' + e.price.replace(/^From/, 'from') + '. Can you confirm the price and a time?' : 'Could you give me a price and a time?') + ' Thank you!');
+    return lines.join('\n').replace(/\n{3,}/g, '\n\n');
   }
   // On a phone the bar at the bottom first leads to the order, then sends it once the order is on screen.
   var orderInView = false;
@@ -1129,7 +1161,7 @@ body.driving footer { padding-bottom: 96px; }
       rig.style.transform = 'translate3d(' + Math.round(x) + 'px,' + (Math.sin(x / 26) * .6).toFixed(2) + 'px,0)';
       // Driving left: every wheel turns anticlockwise by the distance travelled over its own radius.
       rims.forEach(function (r) { r.style.transform = 'rotate(' + (x / (r.offsetWidth * .5)).toFixed(3) + 'rad)'; });
-      road.style.backgroundPositionX = Math.round(-y * .5) + 'px, 0';
+      road.style.backgroundPositionX = Math.round(y * .5) + 'px, 0';
     };
     var ask = function () { if (!waiting) { waiting = true; requestAnimationFrame(drive); } };
     // Loading bay: while an order is being built the truck parks at the bottom and each tap drops that item on.
@@ -1415,12 +1447,86 @@ body.driving footer { padding-bottom: 96px; }
     ask();
   }
 
-  function ready() {
-    var ok = chosen().length || val('jobdesc') || sizePicked;
-    $('status').className = 'status' + (ok ? '' : ' bad');
-    if (!ok) $('status').textContent = 'Tap at least one item, or describe the job under "Anything else?".';
-    return ok;
+  function flag(id, bad) {
+    $(id).setAttribute('aria-invalid', bad ? 'true' : 'false');
+    $(id + 'Err').hidden = !bad;
   }
+  function ready() {
+    var job = chosen().length || val('jobdesc') || sizePicked;
+    var noName = !val('fname'), noPlace = !val('area') && !pins.pickup;
+    flag('fname', job && noName); flag('area', job && noPlace);
+    var ok = job && !noName && !noPlace;
+    $('status').className = 'status' + (ok ? '' : ' bad');
+    $('status').textContent = ok ? '' : !job ? 'Tap at least one item, or describe the job under "Anything else?".' : 'Almost there. ' + (noPlace && noName ? 'I need your location and your name.' : noPlace ? 'I need your location.' : 'I need your name.');
+    if (job && !ok) {
+      var first = $(noPlace ? 'area' : 'fname');
+      first.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
+      first.focus({ preventScroll: true });
+    }
+    return !!ok;
+  }
+  $('heroSend').addEventListener('click', function (ev) { if (chosen().length && !ready()) ev.preventDefault(); });
+  $('dockWa').addEventListener('click', function (ev) {
+    if ($('dockWa').getAttribute('href') !== '#getquote' && (chosen().length || sizePicked) && !ready()) ev.preventDefault();
+  });
+
+  // The map is fetched only when someone asks for it. Leaflet with OpenStreetMap tiles: no key, no account.
+  var map = null, markers = {}, loading = false;
+  function which() { return radio('pin') || 'pickup'; }
+  function pinText() {
+    var w = which(), p = pins[w];
+    $('mapHint').textContent = p ? (w === 'pickup' ? 'Pickup pinned.' : 'Drop-off pinned.') + ' Drag the pin to adjust it.' : w === 'pickup' ? 'Tap the map where I should pick up.' : 'Tap the map where it should go.';
+    $('pinClear').hidden = !p;
+    $('pinPickupText').textContent = pins.pickup ? 'Pickup pinned \u2713' : 'Pickup spot';
+    $('pinDropText').textContent = pins.drop ? 'Drop-off pinned \u2713' : 'Drop-off (optional)';
+  }
+  function setPin(w, at) {
+    pins[w] = at;
+    if (markers[w]) { map.removeLayer(markers[w]); delete markers[w]; }
+    if (at) {
+      markers[w] = L.marker(at, { draggable: true, title: w === 'pickup' ? 'Pickup' : 'Drop-off', icon: L.divIcon({ className: '', html: '<span class="pindot ' + w + '"><b>' + (w === 'pickup' ? 'P' : 'D') + '</b></span>', iconSize: [34, 34], iconAnchor: [17, 41] }) }).addTo(map);
+      markers[w].on('dragend', function () { pins[w] = markers[w].getLatLng(); render(); });
+      if (w === 'pickup') flag('area', false);
+    }
+    pinText(); render();
+  }
+  function startMap() {
+    if (map || loading) return;
+    loading = true;
+    var css = document.createElement('link'), js = document.createElement('script');
+    css.rel = 'stylesheet'; css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+    css.integrity = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY='; css.crossOrigin = '';
+    js.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    js.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo='; js.crossOrigin = '';
+    js.onload = function () {
+      map = L.map('map', { scrollWheelZoom: false }).setView([25.045, -77.35], 12);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
+      map.on('click', function (ev) { setPin(which(), ev.latlng); });
+      loading = false; pinText();
+    };
+    js.onerror = function () { loading = false; js.remove(); $('mapHint').textContent = 'The map did not load. Type your street and a landmark instead.'; };
+    document.head.appendChild(css); document.head.appendChild(js);
+  }
+  $('pinOpen').addEventListener('click', function () {
+    var open = $('mapbox').hidden;
+    $('mapbox').hidden = !open;
+    $('pinOpen').setAttribute('aria-expanded', String(open));
+    $('pinOpen').textContent = open ? 'Close the map' : pins.pickup ? 'Pin added. Change it' : 'Drop a pin on the map';
+    if (open) { startMap(); if (map) map.invalidateSize(); }
+  });
+  all('input[name="pin"]').forEach(function (r) { r.addEventListener('change', function () { if (map) pinText(); }); });
+  $('pinClear').addEventListener('click', function () { setPin(which(), null); });
+  $('useLoc').addEventListener('click', function () {
+    if (!map) return;
+    var w = which();
+    if (!navigator.geolocation) { $('mapHint').textContent = 'This browser cannot share a location. Tap the map instead.'; return; }
+    $('mapHint').textContent = 'Finding you…';
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      var at = L.latLng(pos.coords.latitude, pos.coords.longitude);
+      map.setView(at, 17); setPin(w, at);
+    }, function () { $('mapHint').textContent = 'I could not get your location. Tap the map instead.'; }, { enableHighAccuracy: true, timeout: 10000 });
+  });
+  ['fname', 'area'].forEach(function (id) { $(id).addEventListener('input', function () { if (val(id)) flag(id, false); }); });
   $('getquote').addEventListener('submit', function (e) {
     e.preventDefault();
     if (!ready()) return;
@@ -1431,7 +1537,7 @@ body.driving footer { padding-bottom: 96px; }
   });
   $('emailBtn').addEventListener('click', function () {
     if (!ready()) return;
-    window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Quote request') + '&body=' + encodeURIComponent(message());
+    window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Quote request from ' + val('fname')) + '&body=' + encodeURIComponent(message());
     $('status').textContent = 'Press send in your email app to finish your request.';
   });
 })();
